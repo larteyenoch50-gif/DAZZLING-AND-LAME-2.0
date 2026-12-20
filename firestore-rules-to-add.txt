@@ -1,0 +1,41 @@
+// ===== Dazzling & Lame NEW site: rules to ADD =====
+// Paste these lines INSIDE the existing  match /databases/{database}/documents { ... }  block,
+// just above its closing brace. Do not delete the old rules (the old site still uses them).
+
+function v2Admin() { return request.auth != null && request.auth.token.email.lower() == 'larteyenoch50@gmail.com'; }
+function v2Signed() { return request.auth != null; }
+function v2Me() { return request.auth.token.email.lower(); }
+function v2Member() { return v2Signed() && exists(/databases/$(database)/documents/v2_allow/$(v2Me())); }
+function v2MyId() { return get(/databases/$(database)/documents/v2_allow/$(v2Me())).data.mid; }
+
+match /v2_allow/{email} {
+  allow read: if v2Admin() || (v2Signed() && email == v2Me());
+  allow write: if v2Admin();
+}
+match /v2_contacts/{id} { allow read, write: if v2Admin(); }
+match /v2_outbox/{id} { allow read, write: if v2Admin(); }
+match /v2_members/{id} {
+  allow read: if v2Admin() || v2Member();
+  allow create, delete: if v2Admin();
+  allow update: if v2Admin() || (v2Member() && v2MyId() == id
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['talent','role','bio','does','contact','photo','done']));
+}
+match /v2_payments/{id} { allow read: if v2Admin() || v2Member(); allow write: if v2Admin(); }
+match /v2_fin/{id} { allow read: if v2Admin() || v2Member(); allow write: if v2Admin(); }
+match /v2_events/{id} { allow read: if v2Admin() || v2Member(); allow write: if v2Admin(); }
+match /v2_config/{id} { allow read: if v2Admin() || v2Member(); allow write: if v2Admin(); }
+match /v2_rsvps/{id} {
+  allow read: if v2Admin() || v2Member();
+  allow write: if v2Admin() || (v2Member() && v2MyId() == id);
+}
+match /v2_gallery/{id} {
+  allow read: if v2Admin() || v2Member();
+  allow create: if v2Admin() || v2Member();
+  allow delete: if v2Admin() || (v2Member() && resource.data.by == v2MyId());
+}
+match /v2_notes/{id} {
+  allow read: if v2Admin() || (v2Member() && resource.data.mid == v2MyId());
+  allow create, delete: if v2Admin();
+  allow update: if v2Admin() || (v2Member() && resource.data.mid == v2MyId()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']));
+}
