@@ -158,20 +158,24 @@ class Component extends DCLogic {
     vals.perPerson = String(Math.ceil(bud / Math.max(1, yes || 10)));
     var days = Math.ceil((d - new Date(new Date().toDateString())) / 86400000);
     vals.countdown = isNaN(days) ? '' : days > 1 ? days + ' days to go' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Done';
-    var mtgOn = s0.mtgOn !== false;
     var mtgAg = s0.mtgAgenda !== undefined ? s0.mtgAgenda : '1. Our initiative proposal\n2. Plans for the coming year\n3. Any other business';
-    vals.mtgDate = s0.mtgDate !== undefined ? s0.mtgDate : 'Monday, 21 December 2026';
-    vals.mtgTime = s0.mtgTime !== undefined ? s0.mtgTime : '9:30 PM';
+    var mtgDay = s0.mtgDay !== undefined ? s0.mtgDay : '2026-12-21', mtgClock = s0.mtgClock !== undefined ? s0.mtgClock : '21:30';
+    var mtgWhen = mtgDay ? new Date(mtgDay + 'T' + (mtgClock || '00:00') + ':00') : null, mtgValid = !!mtgWhen && !isNaN(mtgWhen);
+    var mtgLive = mtgValid && Date.now() < mtgWhen.getTime() + (mtgClock ? 2 * 3600000 : 24 * 3600000);
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    vals.mtgDate = mtgValid ? DAYS[mtgWhen.getDay()] + ', ' + mtgWhen.getDate() + ' ' + MONS[mtgWhen.getMonth()] + ' ' + mtgWhen.getFullYear() : '';
+    vals.mtgTime = mtgValid && mtgClock ? ((mtgWhen.getHours() % 12) || 12) + ':' + ('0' + mtgWhen.getMinutes()).slice(-2) + ' ' + (mtgWhen.getHours() < 12 ? 'AM' : 'PM') : 'To be announced';
     vals.mtgVenue = s0.mtgVenue !== undefined ? s0.mtgVenue : 'WhatsApp group call';
     vals.mtgAgenda = mtgAg;
     vals.mtgItems = String(mtgAg).split('\n').map(function (l) { return l.replace(/^\s*\d+[.)]\s*/, '').trim(); }).filter(Boolean).map(function (t, i) { return { n: i + 1, t: t }; });
-    vals.mtgD = mtgOn ? 'block' : 'none';
-    vals.mtgToggleText = mtgOn ? 'Take the notice down' : 'Show the notice';
-    vals.toggleMtg = function () { self.dlPatch({ mtgOn: !mtgOn }); };
-    vals.setMtgDate = function (e) { self.dlPatch({ mtgDate: e.target.value }); };
-    vals.setMtgTime = function (e) { self.dlPatch({ mtgTime: e.target.value }); };
+    vals.mtgD = mtgLive ? 'block' : 'none';
+    vals.mtgStatus = !mtgValid ? 'No meeting is set. Pick a date and time to show a notice on the home page.' : mtgLive ? 'The notice is showing on the home page. It comes down by itself 2 hours after the start time.' : 'That meeting has passed, so the notice is hidden. Pick a new date and time to show it again.';
+    vals.mtgDayVal = mtgDay; vals.mtgClockVal = mtgClock;
+    vals.setMtgDay = function (e) { self.dlPatch({ mtgDay: e.target.value }); };
+    vals.setMtgClock = function (e) { self.dlPatch({ mtgClock: e.target.value }); };
     vals.setMtgVenue = function (e) { self.dlPatch({ mtgVenue: e.target.value }); };
     vals.setMtgAgenda = function (e) { self.dlPatch({ mtgAgenda: e.target.value }); };
+    vals.clearMtg = function () { self.dlPatch({ mtgDay: '', mtgClock: '' }); };
     return vals;
   }
 }

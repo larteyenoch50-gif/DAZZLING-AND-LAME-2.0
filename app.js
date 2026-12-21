@@ -213,7 +213,7 @@ function gate(route) {
   if (admin) return;
   byText('h2', ['Set the target', 'Add a member', 'Set the event', 'Set the meeting']).forEach(function (h) { hide(h.closest('section')); });
   byText('h3', ['Add a payment']).forEach(function (h) { hide(h.parentElement); });
-  var btns = ['Take the notice down', 'Show the notice', 'Remove member', 'Receipt', 'Edit', 'Delete', 'Add budget', 'Add asset', 'Add', 'Reset event details', 'Finish this event', 'Reset target and date', 'Save target', 'Add payment', 'Add member', 'Save', 'Copy one reminder for everyone', 'Copy reminder'];
+  var btns = ['Remove member', 'Receipt', 'Edit', 'Delete', 'Add budget', 'Add asset', 'Add', 'Reset event details', 'Finish this event', 'Reset target and date', 'Save target', 'Add payment', 'Add member', 'Save', 'Copy one reminder for everyone', 'Copy reminder'];
   if (route !== 'gallery') btns.push('Remove');
   byText('button', btns).forEach(hide);
   ['Note, e.g. Transport to Wonda', 'Number of items', 'Cost of each (\u20b5)', 'Asset name, e.g. Speaker', 'Budget name, e.g. Food', 'Amount (\u20b5)'].forEach(function (p) {
