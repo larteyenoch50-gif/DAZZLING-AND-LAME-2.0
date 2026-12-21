@@ -16,6 +16,37 @@
       <div style="display:flex;flex-wrap:wrap;gap:10px 32px;color:{{fg2}};font-weight:500"><span>{{evDateText}}</span><span>{{evPlace}}</span><span style="color:{{accent}};font-weight:700">{{countdown}}</span></div>
     </div>
   </section>
+<section id="meeting" style="display:{{mtgD}};background:{{bg}};color:{{fg}};padding:72px max(24px,5vw);border-top:4px solid {{accent}}">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="align-self:flex-start;border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">All members please attend</span>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(44px,6vw,80px);line-height:.95">Meeting <span style="color:{{accent}}">notice</span></h2>
+      <p style="max-width:680px;color:{{fg2}}">Our group meeting is coming up. Come with your ideas, your questions and a good mood.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+      <div style="background:{{card}};border:1px solid {{line}};border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:{{fg3}}">Date</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1.1;text-transform:uppercase;color:{{hi}}">{{mtgDate}}</span></div>
+      <div style="background:{{card}};border:1px solid {{line}};border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:{{fg3}}">Time</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1.1;text-transform:uppercase;color:{{hi}}">{{mtgTime}}</span></div>
+      <div style="background:{{card}};border:1px solid {{line}};border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:{{fg3}}">Venue</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1.1;text-transform:uppercase;color:{{hi}}">{{mtgVenue}}</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;color:{{accent}};letter-spacing:.04em">On the agenda</h3>
+      <sc-for list="{{mtgItems}}" as="a" hint-placeholder-count="3"><div style="display:flex;gap:12px"><span style="color:{{accent}};font-weight:700;min-width:24px">{{a.n}}.</span><span style="color:{{fg2}}">{{a.t}}</span></div></sc-for>
+    </div>
+  </div>
+</section>
+  <section style="padding:0 max(24px,5vw) 40px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:12px;background:{{card}};border:1px solid {{line}};border-radius:18px;padding:24px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:32px;line-height:1">Set the meeting</h2>
+      <p style="color:{{fg3}};font-size:15px">Changes show on the home page and here straight away.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:{{fg3}}">Date<input type="text" value="{{mtgDate}}" onInput="{{setMtgDate}}" style="font:inherit;font-size:17px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;min-width:0;color-scheme:{{scheme}}"></label>
+        <label style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:{{fg3}}">Time<input type="text" value="{{mtgTime}}" onInput="{{setMtgTime}}" style="font:inherit;font-size:17px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;min-width:0;color-scheme:{{scheme}}"></label>
+        <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:{{fg3}}">Venue<input type="text" value="{{mtgVenue}}" onInput="{{setMtgVenue}}" style="font:inherit;font-size:17px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;min-width:0;color-scheme:{{scheme}}"></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:{{fg3}}">Agenda (one item per line)<textarea rows="4" onInput="{{setMtgAgenda}}" style="font:inherit;font-size:17px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:10px 14px;box-sizing:border-box;min-width:0;color-scheme:{{scheme}}">{{mtgAgenda}}</textarea></label>
+      <div><button type="button" onClick="{{toggleMtg}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 18px;min-height:42px;cursor:pointer">{{mtgToggleText}}</button></div>
+    </div>
+  </section>
   <section style="padding:0 max(24px,5vw) 40px">
     <div style="max-width:1200px;margin:0 auto;background:{{card}};border:1px solid {{line}};border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:16px">
       <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1">Set the event</h2>

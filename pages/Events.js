@@ -158,6 +158,20 @@ class Component extends DCLogic {
     vals.perPerson = String(Math.ceil(bud / Math.max(1, yes || 10)));
     var days = Math.ceil((d - new Date(new Date().toDateString())) / 86400000);
     vals.countdown = isNaN(days) ? '' : days > 1 ? days + ' days to go' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Done';
+    var mtgOn = s0.mtgOn !== false;
+    var mtgAg = s0.mtgAgenda !== undefined ? s0.mtgAgenda : '1. Our initiative proposal\n2. Plans for the coming year\n3. Any other business';
+    vals.mtgDate = s0.mtgDate !== undefined ? s0.mtgDate : 'Monday, 21 December 2026';
+    vals.mtgTime = s0.mtgTime !== undefined ? s0.mtgTime : '9:30 PM';
+    vals.mtgVenue = s0.mtgVenue !== undefined ? s0.mtgVenue : 'WhatsApp group call';
+    vals.mtgAgenda = mtgAg;
+    vals.mtgItems = String(mtgAg).split('\n').map(function (l) { return l.replace(/^\s*\d+[.)]\s*/, '').trim(); }).filter(Boolean).map(function (t, i) { return { n: i + 1, t: t }; });
+    vals.mtgD = mtgOn ? 'block' : 'none';
+    vals.mtgToggleText = mtgOn ? 'Take the notice down' : 'Show the notice';
+    vals.toggleMtg = function () { self.dlPatch({ mtgOn: !mtgOn }); };
+    vals.setMtgDate = function (e) { self.dlPatch({ mtgDate: e.target.value }); };
+    vals.setMtgTime = function (e) { self.dlPatch({ mtgTime: e.target.value }); };
+    vals.setMtgVenue = function (e) { self.dlPatch({ mtgVenue: e.target.value }); };
+    vals.setMtgAgenda = function (e) { self.dlPatch({ mtgAgenda: e.target.value }); };
     return vals;
   }
 }
