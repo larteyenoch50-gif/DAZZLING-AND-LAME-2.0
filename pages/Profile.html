@@ -1,0 +1,79 @@
+<div style="width:100%;background:{{bg}};color:{{fg}};font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.55">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:18px max(24px,5vw);border-bottom:1px solid {{line}}">
+    <a href="Main.dc.html" aria-label="Dazzling and Lame home" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="logo.png" alt="Dazzling and Lame logo" style="height:52px;width:auto;display:block"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:{{hi}};line-height:1">Dazzling &amp; Lame</span></a>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-weight:500"><a href="Main.dc.html">Home</a><a href="Members.dc.html" style="color:{{accent}}">Members</a><a href="Contributions.dc.html">Contributions</a><a href="Events.dc.html">Events</a><a href="Gallery.dc.html">Gallery</a><a href="Finance.dc.html">Finance</a></nav>
+    <div role="group" aria-label="Colour theme" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+      <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+        <button type="button" onClick="{{t.pick}}" aria-label="{{t.label}} theme" title="{{t.label}}" aria-pressed="{{t.on}}" style="width:30px;height:30px;padding:0;border-radius:50%;border:2px solid {{bg}};cursor:pointer;background:{{t.color}};box-shadow:{{t.ring}}"></button>
+      </sc-for><span aria-hidden="true" style="width:1px;height:20px;background:{{line2}};margin:0 4px"></span><button type="button" onClick="{{modeLight}}" aria-pressed="{{lgOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{lgBg}};color:{{lgFg}}">Light</button><button type="button" onClick="{{modeDark}}" aria-pressed="{{dmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{dmBg}};color:{{dmFg}}">Dark</button><button type="button" onClick="{{modeNight}}" aria-pressed="{{nmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{nmBg}};color:{{nmFg}}">Night</button>
+    </div>
+  </header>
+<div style="display:{{editD}}">
+  <section style="padding:72px max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px 72px;align-items:flex-start">
+      <div style="flex:1 1 340px;min-width:0;max-width:480px;display:flex;flex-direction:column;gap:14px">
+        <div style="position:relative;overflow:hidden;width:100%;aspect-ratio:4 / 5;background:{{track}};color:{{accent}};border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:120px;line-height:1">{{initial}}<img src="{{photo}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:{{photoShow}}"></div>
+        <label style="align-self:flex-start;display:inline-flex;align-items:center;background:{{accent}};color:{{onAccent}};font-weight:600;padding:12px 24px;border-radius:999px;min-height:44px;box-sizing:border-box;cursor:pointer">Upload photo<input type="file" accept="image/*" onChange="{{setPhoto}}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>
+      </div>
+      <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
+        <span style="align-self:flex-start;border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Member profile</span>
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(40px,8vw,104px);overflow-wrap:anywhere;line-height:.95">{{name}}</h1>
+        <label style="display:flex;flex-direction:column;gap:6px;color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Work or talent<input type="text" value="{{talent}}" onInput="{{setTalent}}" placeholder="e.g. Photographer" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:10px 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;width:100%"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Role in the group<input type="text" value="{{role}}" onInput="{{setRole}}" placeholder="e.g. Treasurer" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:10px 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;width:100%"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">About<textarea rows="5" onInput="{{setBio}}" placeholder="A few lines about them" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:10px 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;width:100%;resize:vertical">{{bio}}</textarea></label>
+        <label style="display:flex;flex-direction:column;gap:6px;color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">What they do (one per line)<textarea rows="3" onInput="{{setDoes}}" placeholder="e.g. Student at UG" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:10px 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;width:100%;resize:vertical">{{does}}</textarea></label>
+        <label style="display:flex;flex-direction:column;gap:6px;color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Contact (one per line)<textarea rows="3" onInput="{{setContact}}" placeholder="Phone, email or link" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:10px 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;width:100%;resize:vertical">{{contact}}</textarea></label>
+        <button type="button" onClick="{{saveProfile}}" style="align-self:flex-start;font:inherit;background:{{accent}};color:{{onAccent}};font-weight:600;border:0;border-radius:999px;padding:0 32px;min-height:48px;cursor:pointer">Save profile</button>
+        <p style="color:{{fg3}};font-size:14px">Press Save profile to see the finished page.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div style="display:{{viewD}}">
+  <section style="padding:72px max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px 72px;align-items:center">
+      <div style="flex:1 1 340px;min-width:0;max-width:480px"><div style="position:relative;overflow:hidden;width:100%;aspect-ratio:4 / 5;background:{{track}};color:{{accent}};border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:120px;line-height:1">{{initial}}<img src="{{photo}}" alt="{{name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:{{photoShow}}"></div></div>
+      <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <span style="align-self:flex-start;border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Member since 2026</span>
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(40px,8vw,112px);overflow-wrap:anywhere;line-height:.95">{{name}}</h1>
+        <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;color:{{accent}}">{{talentShow}}</p>
+        <p style="max-width:560px;color:{{fg2}};font-size:20px">{{intro}}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
+          <a href="#contact" style="display:inline-flex;align-items:center;background:{{accent}};color:{{onAccent}};font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box">Get in touch</a>
+          <a href="Members.dc.html" style="display:inline-flex;align-items:center;border:1px solid {{fg}};font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box">Back to the group</a>
+          <button type="button" onClick="{{editProfile}}" style="font:inherit;display:inline-flex;align-items:center;background:transparent;color:{{fg}};border:1px solid {{line2}};font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box;cursor:pointer">Edit profile</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 72px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 240px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Member since</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">2026</div></div>
+      <div style="flex:1 1 240px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Target share</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{shareText}}</div></div>
+      <div style="flex:1 1 240px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Paid so far</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{paidText}} <span style="font-size:22px;color:{{accent}}">{{pctText}}%</span></div></div>
+      <div style="flex:1 1 240px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Due now</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1;color:{{dueColor}}">{{dueText}}</div><div style="color:{{fg3}};font-size:14px">{{dueNote}}</div></div>
+      <div style="flex:1 1 240px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Role in the group</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1;overflow-wrap:anywhere">{{roleShow}}</div></div>
+    </div>
+  </section>
+  <section style="background:{{paper}};color:#111;padding:72px max(24px,5vw)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 64px;width:100%">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1;overflow-wrap:anywhere">About {{name}}</h2>
+        <p style="color:#3f392f;font-size:19px;white-space:pre-line">{{bioShow}}</p>
+      </div>
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1;overflow-wrap:anywhere">What {{name}} does</h2>
+        <ul style="margin:0;padding-left:22px;color:#3f392f;display:flex;flex-direction:column;gap:8px"><sc-for list="{{doesList}}" as="d" hint-placeholder-count="2"><li style="font-size:19px">{{d.t}}</li></sc-for></ul>
+      </div>
+      <div id="contact" style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Get in touch</h2>
+        <sc-for list="{{contactList}}" as="c" hint-placeholder-count="2"><p style="color:#3f392f;font-size:20px;overflow-wrap:anywhere">{{c.t}}</p></sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+  <footer style="padding:40px max(24px,5vw);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;max-width:1200px;margin:0 auto;box-sizing:border-box">
+    <a href="Members.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">← All members</a>
+    <a href="Main.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">Back to home →</a>
+  </footer>
+</div>

@@ -1,0 +1,42 @@
+<div style="width:100%;background:{{bg}};color:{{fg}};font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.55">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:18px max(24px,5vw);border-bottom:1px solid {{line}}">
+    <a href="Main.dc.html" aria-label="Dazzling and Lame home" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="logo.png" alt="Dazzling and Lame logo" style="height:52px;width:auto;display:block"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:{{hi}};line-height:1">Dazzling &amp; Lame</span></a>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-weight:500"><a href="Main.dc.html">Home</a><a href="Members.dc.html">Members</a><a href="Contributions.dc.html">Contributions</a><a href="Events.dc.html">Events</a><a href="Gallery.dc.html" style="color:{{accent}}">Gallery</a><a href="Finance.dc.html">Finance</a></nav>
+    <div role="group" aria-label="Colour theme" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+      <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+        <button type="button" onClick="{{t.pick}}" aria-label="{{t.label}} theme" title="{{t.label}}" aria-pressed="{{t.on}}" style="width:30px;height:30px;padding:0;border-radius:50%;border:2px solid {{bg}};cursor:pointer;background:{{t.color}};box-shadow:{{t.ring}}"></button>
+      </sc-for><span aria-hidden="true" style="width:1px;height:20px;background:{{line2}};margin:0 4px"></span><button type="button" onClick="{{modeLight}}" aria-pressed="{{lgOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{lgBg}};color:{{lgFg}}">Light</button><button type="button" onClick="{{modeDark}}" aria-pressed="{{dmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{dmBg}};color:{{dmFg}}">Dark</button><button type="button" onClick="{{modeNight}}" aria-pressed="{{nmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{nmBg}};color:{{nmFg}}">Night</button>
+    </div>
+  </header>
+  <section style="padding:72px max(24px,5vw) 40px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+      <span style="align-self:flex-start;border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Moments together</span>
+      <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(52px,8vw,104px);line-height:.95">Gallery</h1>
+      <p style="max-width:620px;color:{{fg2}}">Photos from our outings. The slideshow on the home page changes to the next photo every minute.</p>
+      <div style="position:relative;width:min(100%,1000px);aspect-ratio:16 / 9;border-radius:14px;overflow:hidden;background:{{track}}">
+        <sc-for list="{{slides}}" as="g"><img src="{{g.src}}" alt="Gallery photo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{g.op}};transition:opacity 1.2s ease"></sc-for>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:{{fg3}}">{{slideNote}}</div>
+        <div style="position:absolute;right:14px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">{{slideCount}}</div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 72px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">All photos</h2>
+      <label style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:{{accent}};color:{{onAccent}};font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box;cursor:pointer">Upload photos<input type="file" accept="image/*" multiple onChange="{{addPhoto}}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>
+      <p style="color:{{fg3}};font-size:15px">{{galNote}}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px">
+        <sc-for list="{{photos}}" as="f">
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+            <img src="{{f.src}}" alt="Gallery photo" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:14px;display:block;border:1px solid {{line}}">
+            <button type="button" onClick="{{f.remove}}" style="font:inherit;align-self:flex-start;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Remove</button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <footer style="padding:40px max(24px,5vw);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;max-width:1200px;margin:0 auto;box-sizing:border-box">
+    <a href="Main.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">← Back to home</a>
+    <a href="Events.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">Events →</a>
+  </footer>
+</div>

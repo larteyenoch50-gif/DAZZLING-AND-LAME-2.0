@@ -1,0 +1,133 @@
+<div style="width:100%;background:{{bg}};color:{{fg}};font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.55">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:18px max(24px,5vw);border-bottom:1px solid {{line}}">
+    <a href="Main.dc.html" aria-label="Dazzling and Lame home" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="logo.png" alt="Dazzling and Lame logo" style="height:52px;width:auto;display:block"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:{{hi}};line-height:1">Dazzling &amp; Lame</span></a>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-weight:500"><a href="Main.dc.html">Home</a><a href="Members.dc.html">Members</a><a href="Contributions.dc.html" style="color:{{accent}}">Contributions</a><a href="Events.dc.html">Events</a><a href="Gallery.dc.html">Gallery</a><a href="Finance.dc.html">Finance</a></nav>
+    <div role="group" aria-label="Colour theme" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+      <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+        <button type="button" onClick="{{t.pick}}" aria-label="{{t.label}} theme" title="{{t.label}}" aria-pressed="{{t.on}}" style="width:30px;height:30px;padding:0;border-radius:50%;border:2px solid {{bg}};cursor:pointer;background:{{t.color}};box-shadow:{{t.ring}}"></button>
+      </sc-for><span aria-hidden="true" style="width:1px;height:20px;background:{{line2}};margin:0 4px"></span><button type="button" onClick="{{modeLight}}" aria-pressed="{{lgOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{lgBg}};color:{{lgFg}}">Light</button><button type="button" onClick="{{modeDark}}" aria-pressed="{{dmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{dmBg}};color:{{dmFg}}">Dark</button><button type="button" onClick="{{modeNight}}" aria-pressed="{{nmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{nmBg}};color:{{nmFg}}">Night</button>
+    </div>
+  </header>
+  <section style="padding:72px max(24px,5vw) 40px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+      <span style="border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Everyone has a target</span>
+      <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(40px,8vw,104px);overflow-wrap:anywhere;line-height:.95">Our <span style="color:{{accent}}">contributions</span></h1>
+      <p style="max-width:620px;color:{{fg2}}">The yearly target is shared out between the members. Each person works toward their own target and pays whenever they can, whether that is on a Saturday or any other day.</p>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px;display:{{remD}}">
+    <div style="max-width:1200px;margin:0 auto;background:{{card}};border:1px solid #FF8A6B;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1;color:#FF8A6B">Reminders: {{remCount}} behind on payments</h3>
+      <p style="margin:0;color:{{fg3}};font-size:15px">These members are behind their pace. Copy a reminder and send it to them on WhatsApp or SMS.</p>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{reminders}}" as="r"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid {{line}}">
+          <span style="min-width:0"><b>{{r.name}}</b><br><span style="font-size:14px;color:{{fg3}}">{{r.line}}</span></span>
+          <button type="button" onClick="{{r.copy}}" style="font:inherit;font-size:14px;font-weight:600;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">{{r.btn}}</button>
+        </div></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="button" onClick="{{copyAllRem}}" style="font:inherit;font-weight:700;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:10px 24px;min-height:46px;cursor:pointer">Copy one reminder for everyone</button><span style="color:{{fg3}};font-size:15px">{{remMsg}}</span></div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Saved so far</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;line-height:1.1;color:{{accent}}">₵{{savedText}}</div></div>
+        <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Yearly target</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;line-height:1.1">₵{{goalText}}</div></div>
+        <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Each person's share</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;line-height:1.1">₵{{equalText}}</div></div>
+        <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Target date</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;line-height:1.1">{{targetText}}</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;gap:12px;font-weight:600"><span>Yearly target</span><span style="color:{{fg3}}">₵{{stillText}} still to raise</span></div>
+        <div style="height:16px;border-radius:999px;background:{{track}};overflow:hidden"><div style="width:{{pctBar}}%;height:100%;background:{{accent}};border-radius:999px"></div></div>
+        <div style="color:{{fg3}};font-size:15px">{{pctText}}% of the yearly target reached</div>
+      </div>
+    </div>
+  </section>
+  <section style="padding: 0 max(24px,5vw) 72px; background-color: transparent; background-image: none">
+    <div style="max-width:1200px;margin:0 auto;background:{{card}};border:1px solid {{line}};border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:44px;line-height:1">Set the target</h2>
+        <p style="color:{{fg3}}">Type the yearly target and the date, then press Save target. Every page on the site follows the saved target.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:8px;font-weight:600">Yearly target (₵)<input type="number" min="0" placeholder="0" value="{{goal}}" onInput="{{setGoal}}" style="font:inherit;font-size:20px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%"></label>
+        <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:8px;font-weight:600">Target date<input type="date" value="{{target}}" onInput="{{setTarget}}" style="font:inherit;font-size:20px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%;color-scheme:{{scheme}}"></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <div style="flex:1 1 220px;border-top:2px solid {{accent}};padding-top:14px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Weeks left</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1.1">{{weeksLeft}}</div></div>
+        <div style="flex:1 1 220px;border-top:2px solid {{accent}};padding-top:14px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Group pace needed</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1.1">₵{{paceText}} a week</div></div>
+        <div style="flex:1 1 220px;border-top:2px solid {{accent}};padding-top:14px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Total of all shares</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1.1">₵{{sharesText}}</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px"><p style="font-weight:600;font-size:19px;color:{{accent}}">{{shareVerdict}}</p><button type="button" onClick="{{saveTarget}}" style="font:inherit;font-weight:700;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:10px 26px;min-height:44px;cursor:pointer">Save target</button><button type="button" onClick="{{resetTarget}}" style="font:inherit;font-weight:600;background:transparent;color:{{fg}};border:1px solid {{fg}};border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer">Reset target and date</button><span style="color:{{fg3}}">{{targetStatus}}</span></div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 72px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:44px;line-height:1">Everyone's share of the yearly target</h2>
+        <p style="color:{{fg3}};max-width:720px">Pick a name, type an amount and add the payment. It adds to that person's total and shows in the list.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+        <div style="flex:1 1 360px;min-width:0;background:{{card}};border:1px solid {{line}};border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1">Add a payment</h3>
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Who paid?
+            <select value="{{payName}}" onChange="{{setPayName}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:42px;box-sizing:border-box;width:100%;min-width:0;color-scheme:{{scheme}}">
+              <sc-for list="{{memberOptions}}" as="o"><option value="{{o.name}}" selected="{{o.sel}}">{{o.label}}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Amount (₵)
+            <input type="number" min="0" placeholder="0" value="{{payAmount}}" onInput="{{setPayAmount}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:42px;box-sizing:border-box;width:100%;min-width:0">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Transaction ID
+            <input type="text" placeholder="Type it, or read it from a screenshot" value="{{payTid}}" onInput="{{setPayTid}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:42px;box-sizing:border-box;width:100%;min-width:0">
+          </label>
+          
+          <button type="button" onClick="{{addPayment}}" style="font:inherit;font-weight:700;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:12px 26px;min-height:48px;cursor:pointer;align-self:flex-start">Add payment</button>
+          <p style="margin:0;color:{{accent}};font-weight:600;min-height:1.5em">{{payMsg}}</p>
+          <div style="display:{{rcD}};flex-direction:column;gap:10px;border:1px solid {{accent}};border-radius:14px;padding:16px">
+            <b style="color:{{accent}}">Payment received. Message for the member:</b>
+            <p style="margin:0;white-space:pre-wrap;font-size:15px;color:{{fg2}}">{{rcText}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" onClick="{{copyReceipt}}" style="font:inherit;font-weight:700;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:8px 20px;min-height:40px;cursor:pointer">Copy message</button><span style="color:{{fg3}};font-size:14px">{{rcMsg}}</span></div>
+          </div>
+        </div>
+        <div style="flex:1 1 360px;min-width:0;background:{{card}};border:1px solid {{line}};border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:6px">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1;margin-bottom:8px">Latest payments</h3>
+          <div style="max-height:345px;overflow-y:auto;padding-right:10px;min-width:0;scrollbar-width:thin;scrollbar-color:{{accent}} {{track}}"><sc-for list="{{log}}" as="l"><div style="padding:10px 0;border-bottom:1px solid {{line}}">
+            <div style="display:{{l.viewD}};justify-content:space-between;gap:12px;align-items:flex-start"><span><b>{{l.name}}</b> <span style="color:{{fg3}}">{{l.when}}</span><br><span style="font-size:14px;color:{{fg3}}">{{l.pace}}</span><span style="display:{{l.tidD}};font-size:13px;color:{{fg3}}">ID: {{l.tid}}</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span style="color:{{accent}};font-weight:600">+ ₵{{l.amt}}</span><span style="display:flex;gap:8px"><button type="button" onClick="{{l.receipt}}" style="font:inherit;font-size:14px;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;">Receipt</button><button type="button" onClick="{{l.edit}}" style="font:inherit;font-size:14px;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;">Edit</button><button type="button" onClick="{{l.askDel}}" style="font:inherit;font-size:14px;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;">Delete</button></span></span></div>
+            <div style="display:{{l.editD}};flex-wrap:wrap;gap:8px;align-items:center">
+              <select onChange="{{l.setName}}" style="font:inherit;font-size:16px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:6px 10px;min-height:40px;box-sizing:border-box;min-width:0;color-scheme:{{scheme}}"><sc-for list="{{l.options}}" as="o"><option value="{{o.name}}" selected="{{o.sel}}">{{o.name}}</option></sc-for></select>
+              <input type="number" min="0" value="{{l.editAmt}}" onInput="{{l.setAmt}}" style="font:inherit;font-size:16px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:6px 10px;min-height:40px;box-sizing:border-box;min-width:0;color-scheme:{{scheme}};width:120px">
+              <button type="button" onClick="{{l.save}}" style="font:inherit;font-size:14px;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;background:{{accent}};color:{{onAccent}};border:0;font-weight:700">Save</button><button type="button" onClick="{{l.cancel}}" style="font:inherit;font-size:14px;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;">Cancel</button>
+            </div>
+            <div style="display:{{l.delD}};flex-wrap:wrap;gap:8px;align-items:center"><span>Delete this ₵{{l.amt}} payment from {{l.name}}?</span><button type="button" onClick="{{l.confirmDel}}" style="font:inherit;font-size:14px;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;border-color:#FF8A6B;color:#FF8A6B">Yes, delete</button><button type="button" onClick="{{l.cancel}}" style="font:inherit;font-size:14px;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;">Keep it</button></div>
+          </div></sc-for></div>
+          <p style="color:{{fg3}}">{{logNote}}</p>
+        </div>
+      </div>
+      <div style="background:{{card}};border:1px solid {{line}};border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1">Where everyone stands</h3>
+        <sc-for list="{{shares}}" as="m">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px"><a href="{{m.page}}" style="flex:0 0 170px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase"><span style="color:{{accent}}">{{m.rank}}</span> {{m.name}}</a><div style="flex:1 1 200px;height:12px;border-radius:999px;background:{{track}};overflow:hidden"><div style="width:{{m.pct}}%;height:100%;background:{{accent}};border-radius:999px"></div></div><span style="flex:0 0 190px;text-align:right;color:{{fg2}};font-size:15px">₵{{m.paidText}} of ₵{{m.shareText}}</span><div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;color:{{fg3}};margin-top:-2px"><span style="color:{{m.paceColor}};font-weight:600">{{m.status}}</span><span>{{m.paceLine}}</span><button type="button" onClick="{{m.remCopy}}" style="display:{{m.remD}};font:inherit;font-size:13px;background:none;border:0;padding:0;color:{{accent}};text-decoration:underline;cursor:pointer">{{m.remBtn}}</button></div></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="background:{{paper}};color:#111;padding:72px max(24px,5vw)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 64px">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">How to pay</h2>
+        <p style="color:#3f392f">Send any amount toward your share by Mobile Money, then tell the admin and show transaction receipts so it can be added to your card.</p>
+        <p style="color:#3f392f"><b>MoMo number:</b> [Add the group number]</p>
+        <p style="color:#3f392f"><b>Name on account:</b> [Add the name]</p>
+      </div>
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1;margin-bottom:8px">Paid so far</h2>
+        <div style="max-height:220px;overflow-y:auto;padding-right:10px;min-width:0;scrollbar-width:thin;scrollbar-color:#9a9285 #e4dccb"><sc-for list="{{payers}}" as="p">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #d9cfbd"><span><b>{{p.name}}</b></span><span style="color:#5b5348">₵{{p.paidText}} of ₵{{p.shareText}}</span></div>
+        </sc-for></div>
+        <p style="color:#5b5348;margin-top:8px">{{payersNote}}</p>
+      </div>
+    </div>
+  </section>
+  <footer style="padding:40px max(24px,5vw);max-width:1200px;margin:0 auto;box-sizing:border-box"><a href="Main.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">← Back to home</a></footer>
+</div>

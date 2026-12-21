@@ -1,0 +1,230 @@
+<div style="width:100%;background:{{bg}};color:{{fg}};font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.55">
+
+<!-- announcement bar -->
+<div style="background:{{accent}};color:{{onAccent}};padding:10px 24px;display:{{evBarD}};flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;font-weight:600;text-align:center">
+  <span>{{outingLabel}}: {{evName}}, {{evLongDate}}</span>
+  <a href="#events" style="color:{{onAccent}};text-decoration:underline">See the plan</a>
+</div>
+
+<!-- header -->
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:18px max(24px,5vw);background:{{bg}};border-bottom:1px solid {{line}}">
+  <a href="#top" style="display:flex;align-items:center;gap:12px" aria-label="Dazzling and Lame home">
+    <img src="logo.png" alt="Dazzling and Lame logo" style="height:52px;width:auto;display:block">
+    <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:{{hi}};line-height:1">Dazzling &amp; Lame</span>
+  </a>
+  <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-size:16px;font-weight:500">
+    <a href="#top" style="color:{{accent}}">Home</a>
+    <a href="#about">About</a>
+    <a href="#goal">Goals</a>
+    <a href="Contributions.dc.html">Contributions</a>
+    <a href="Members.dc.html">Members</a>
+    <a href="Events.dc.html">Events</a>
+    <a href="Gallery.dc.html">Gallery</a>
+    <a href="Finance.dc.html">Finance</a>
+  </nav>
+  <div role="group" aria-label="Colour theme" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+    <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+      <button type="button" onClick="{{t.pick}}" aria-label="{{t.label}} theme" title="{{t.label}}" aria-pressed="{{t.on}}" style="width:30px;height:30px;padding:0;border-radius:50%;border:2px solid {{bg}};cursor:pointer;background:{{t.color}};box-shadow:{{t.ring}}"></button>
+    </sc-for><span aria-hidden="true" style="width:1px;height:20px;background:{{line2}};margin:0 4px"></span><button type="button" onClick="{{modeLight}}" aria-pressed="{{lgOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{lgBg}};color:{{lgFg}}">Light</button><button type="button" onClick="{{modeDark}}" aria-pressed="{{dmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{dmBg}};color:{{dmFg}}">Dark</button><button type="button" onClick="{{modeNight}}" aria-pressed="{{nmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{nmBg}};color:{{nmFg}}">Night</button>
+  </div>
+  <a href="#events" style="display:{{evHeroD}};align-items:center;gap:10px;background:{{accent}};color:{{onAccent}};font-weight:600;padding:12px 22px;border-radius:999px;min-height:44px;box-sizing:border-box">
+    RSVP to the next outing
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+  </a>
+</header>
+
+<!-- hero -->
+
+
+<!-- about + stats -->
+<section id="top" style="color:#F5EEE6;position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;background:{{bg}}">
+  <img class="dl-slide" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;animation:dlfade 30s infinite;animation-delay:0s" alt="" src="img/863ba44f095a95267220bca6b0e9c074.webp">
+  <img class="dl-slide" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;animation:dlfade 30s infinite;animation-delay:6s" alt="" src="img/a4054c37924335f7ec3a1ba2e4eeec01.webp">
+  <img class="dl-slide" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;animation:dlfade 30s infinite;animation-delay:12s" alt="" src="img/98b05912e534e5d9e1d6d9ca4fdbb48c.webp">
+  <img class="dl-slide" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;animation:dlfade 30s infinite;animation-delay:18s" alt="" src="img/f20254156583971153346387f353daba.jpg">
+  <img class="dl-slide" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;animation:dlfade 30s infinite;animation-delay:24s" alt="" src="img/6e4a5008062cd169c6f556595e292485.webp">
+  <div style="position: absolute; inset: 0; background: linear-gradient(90deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.35) 100%); pointer-events: none; opacity: 0.65"></div>
+  <div style="position:relative;max-width:780px;padding:90px max(24px,5vw);display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+    <span style="display:inline-flex;align-items:center;gap:10px;border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+      Made with love
+    </span>
+    <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:.005em">Friends who save together, <span style="color:{{accent}}">celebrate together.</span></h1>
+    <p style="font-size:19px;max-width:560px;color:#e3dcd0">A circle of friends putting something aside, for trips, outings and the things worth showing up for.</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px">
+      <a href="#about" style="display:inline-flex;align-items:center;gap:10px;background:{{accent}};color:#111;font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box">
+        See how it works
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <span style="display:inline-flex;align-items:center;gap:12px">
+        <span style="display:inline-flex">
+          <span style="width:38px;height:38px;border-radius:50%;background:{{accent}};color:#111;border:2px solid {{bg}};display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">P</span>
+          <span style="width:38px;height:38px;border-radius:50%;background:#e8dfd0;color:#111;border:2px solid {{bg}};margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">E</span>
+          <span style="width:38px;height:38px;border-radius:50%;background:#bfa24a;color:#111;border:2px solid {{bg}};margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">M</span>
+        </span>
+        <span style="font-weight:600">10 members</span>
+      </span>
+    </div>
+  </div>
+</section><section id="about" style="background: {{paper}}; color: #111; padding: 96px max(24px,5vw) 72px; height: 745px">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px 72px;align-items:center">
+    <div style="flex: 1 1 380px; min-width: 0; position: relative; max-width: 560px; width: 940px; height: 527px">
+      <img style="width: 78%; aspect-ratio: 4 / 5; border-radius: 18px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover">
+      <img style="width: 58%; aspect-ratio: 1 / 1.1; border-radius: 42px; position: absolute; right: 0; bottom: -36px; border: 8px solid {{paper}}; box-sizing: border-box; display: block; min-width: 0; object-fit: cover; opacity: 1; border-color: #E3DCD000">
+      <div style="position: absolute; left: 18px; top: 24px; color: #A58BFFED; border-radius: 42px; padding: 12px 18px; font-family: 'Barlow Condensed',sans-serif; font-weight: 800; line-height: 1; display: grid; opacity: 1; background-color: {{deep}}00">
+        <span style="font-size:40px">2026</span><br><span style="font-size:14px;font-family:'Barlow',sans-serif;font-weight:600">Where it began</span>
+      </div>
+    </div>
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:22px">
+      <span style="color:{{accentInk}};font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px">About us</span>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(36px,4.6vw,58px);line-height:1">A simple pot, a shared plan, good company.</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span style="background:#111;color:{{accent}};padding:9px 20px;border-radius:999px;font-weight:600;font-size:15px">Our shares</span>
+        <span style="border:1px solid #111;padding:9px 20px;border-radius:999px;font-weight:500;font-size:15px">Our goals</span>
+        <span style="border:1px solid #111;padding:9px 20px;border-radius:999px;font-weight:500;font-size:15px">Our outings</span>
+      </div>
+      <p style="color: #3f392f; max-width: 560px; font-size: 19px">Dazzling and Lame is a circle of friends who agreed to keep it simple: everyone has a target share of the goal and pays toward it whenever they can, and the group decides together what it is for.</p>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #2a251d; font-size: 19px">
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;margin-top:3px;width:20px;height:20px;border-radius:50%;background:{{accent}};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>Everyone has a target share, and payments are tracked person by person.</li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;margin-top:3px;width:20px;height:20px;border-radius:50%;background:{{accent}};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>Goals are funded in order, the earliest date first.</li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;margin-top:3px;width:20px;height:20px;border-radius:50%;background:{{accent}};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>Every outing gets a budget before we go, and everyone can RSVP.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:120px auto 0;display:flex;flex-wrap:wrap;gap:36px 24px;justify-content:space-between;border-top:1px solid #cfc4b0;padding-top:48px">
+    <div style="flex:1 1 200px;text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:60px;line-height:1">{{membersText}}</div><div style="color:#4d463a;font-weight:500">Members</div></div>
+    <div style="flex: 1 1 200px; text-align: center; font-size: 16px"><div style="font-family: 'Barlow Condensed',sans-serif; font-weight: 800; font-size: 55px; line-height: 1">₵{{equalText}}</div><div style="color: #4d463a; font-weight: 500; font-size: 17px">Each person's target share</div></div>
+    <div style="flex:1 1 200px;text-align:center"><div style="font-family: 'Barlow Condensed',sans-serif; font-weight: 800; font-size: 55px; line-height: 1">₵{{goalText}}</div><div style="color:#4d463a;font-weight:500">Yearly target</div></div>
+    <div style="flex:1 1 200px;text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:60px;line-height:1">₵{{savedText}}</div><div style="color:#4d463a;font-weight:500">Saved so far</div></div>
+    <div style="flex:1 1 200px;text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:60px;line-height:1">{{evShortDate}}</div><div style="color:#4d463a;font-weight:500">Next outing</div></div>
+  </div>
+</section>
+
+<!-- what we do -->
+<section style="background:{{bg}};padding:96px max(24px,5vw);border-top:4px solid {{accent}}">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:560px">
+        <span style="color:{{accent}};font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px">What we do</span>
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(36px,4.6vw,58px);line-height:1">Three habits that hold the group together</h2>
+      </div>
+      <p style="max-width:380px;color:{{fg4}}">Everything is open to every member, and only the admin can change the records.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px">
+      <article style="flex:1 1 300px;min-width:0;background:{{card}};border:1px solid {{line}};border-radius:18px;overflow:hidden">
+        <img style="width: 100%; aspect-ratio: 4 / 3; box-sizing: border-box; display: block; min-width: 0; object-fit: cover" src="img/6f526f268a67dd8a712bfed7854da602.webp">
+        <div style="padding:24px;display:flex;flex-direction:column;gap:10px">
+          <span style="color:{{accent}};font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px">01</span>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05">SHARES</h3>
+          <p style="color:{{fg4}}">Every member has their own target share of the goal. The site shows how far each person has come.</p>
+        </div>
+      </article>
+      <article style="flex:1 1 300px;min-width:0;background:{{card}};border:1px solid {{line}};border-radius:18px;overflow:hidden">
+        <img style="width: 100%; aspect-ratio: 4 / 3; box-sizing: border-box; display: block; min-width: 0; object-fit: cover" src="img/33984ce86f84f17ac84c25b360d8c308.webp">
+        <div style="padding:24px;display:flex;flex-direction:column;gap:10px">
+          <span style="color:{{accent}};font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px">02</span>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05">Shared goals</h3>
+          <p style="color:{{fg4}}">A trip, a gift, a fund. Each goal has a target and a date, and fills up as the pot grows.</p>
+        </div>
+      </article>
+      <article style="flex:1 1 300px;min-width:0;background:{{card}};border:1px solid {{line}};border-radius:18px;overflow:hidden">
+        <img style="width: 100%; aspect-ratio: 4 / 3; box-sizing: border-box; display: block; min-width: 0; object-fit: cover" src="img/a0ac39f818c7869c0cb88e3cb85987a2.webp">
+        <div style="padding:24px;display:flex;flex-direction:column;gap:10px">
+          <span style="color:{{accent}};font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px">03</span>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05">Outings and events</h3>
+          <p style="color:{{fg4}}">Flyer, date, place and budget in one spot, with a list of who is coming.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- goal band -->
+<section id="goal" style="background:{{accent}};color:{{onAccent}};padding:72px max(24px,5vw)">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:36px 64px;align-items:center">
+    <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <span style="font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px">This year</span>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(40px,5vw,66px);line-height:1">Yearly target</h2>
+      <p style="max-width:460px;color:#2a2410">{{targetLine}}</p>
+    </div>
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-weight:600">
+        <span>₵{{savedText}} raised so far</span><span>₵{{goalText}} target</span>
+      </div>
+      <div role="img" aria-label="{{pctText}} percent of the yearly target raised" style="height:22px;border-radius:999px;background:#111;padding:4px;box-sizing:border-box">
+        <div style="width:{{pctBar}}%;min-width:14px;height:100%;border-radius:999px;background:{{accent}}"></div>
+      </div>
+      <p style="font-size:15px;color:#2a2410">Each member works toward their own share, and the bar shows everyone together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- members -->
+
+
+<!-- events -->
+<section id="members" style="color: #FFFFFF; padding: 96px max(24px,5vw); background-color: {{deep}}">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:620px">
+      <span style="color:{{accent}};font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px">The people</span>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(36px,4.6vw,58px);line-height:1">Meet the group</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),180px));gap:16px">
+      <sc-for list="{{groupList}}" as="g"><a href="{{g.page}}" title="{{g.name}}" aria-label="{{g.name}} portfolio" style="display:block;min-width:0;border-radius:14px;overflow:hidden;border:2px solid {{line2}}"><div style="position:relative;width:100%;aspect-ratio:1 / 1;background:#111;color:{{accent}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:72px;line-height:1">{{g.initial}}<img src="{{g.photo}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:{{g.photoShow}}"></div></a></sc-for>
+    </div>
+  </div>
+</section><section id="events" style="display:{{evSecD}};background:{{bg}};padding:96px max(24px,5vw)">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:stretch">
+    <img style="flex: 1 1 380px; min-width: 0; min-height: 420px; border-radius: 18px; box-sizing: border-box; display: block; width: 100%; aspect-ratio: 548 / 420; object-fit: contain" src="{{flyerSrc}}">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px;justify-content:center">
+      <span style="color:{{accent}};font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px">Coming up</span>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(40px,5vw,68px);line-height:1">{{evName}}</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;color:{{fg2}}">
+        <div style="display:flex;align-items:center;gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{evDateText}}</div>
+        <div style="display:flex;align-items:center;gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{evPlace}}</div>
+        <div style="display:flex;align-items:center;gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg><span>Budget ₵{{budgetText}}</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px">
+        <select aria-label="Who is going" onChange="{{setWho}}" style="display:{{goD}};font:inherit;font-size:16px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:8px 16px;min-height:48px;box-sizing:border-box">
+          <sc-for list="{{whoOptions}}" as="o"><option value="{{o.name}}" selected="{{o.sel}}">{{o.name}}</option></sc-for>
+        </select>
+        <button type="button" onClick="{{imGoing}}" style="display:{{goD}};font:inherit;align-items:center;background:{{accent}};color:{{onAccent}};font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box;border:0;cursor:pointer">I am going</button>
+        <span style="color:{{fg3}};font-size:15px">{{rsvpNote}} <a href="Events.dc.html" style="color:{{accent}};text-decoration:underline">All RSVPs</a></span>
+      </div>
+      <a href="Events.dc.html" style="align-self:flex-start;color:{{accent}};font-weight:600;margin-top:6px;text-decoration:underline">Edit event details on the Events page</a>
+    </div>
+  </div>
+</section>
+
+<!-- gallery -->
+<section id="gallery" style="padding: 96px max(24px,5vw); border-top: 4px solid {{accent}}; display: flex; justify-content: flex-start; flex-direction: row; background-color: {{deep}}; opacity: 0.88; border-color: {{deep}}">
+  <div style="max-width:1200px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(36px,4.6vw,58px);line-height:1">Moments together</h2>
+      <a href="Gallery.dc.html" style="color:{{accent}};font-weight:600;display:inline-flex;align-items:center;gap:8px">Open the gallery <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div style="position:relative;width:min(100%,1000px);aspect-ratio:16 / 9;border-radius:14px;overflow:hidden;background:{{track}}">
+        <sc-for list="{{slides}}" as="g"><img src="{{g.src}}" alt="Gallery photo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{g.op}};transition:opacity 1.2s ease"></sc-for>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:{{fg3}}">{{slideNote}}</div>
+        <div style="position:absolute;right:14px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">{{slideCount}}</div>
+      </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer style="background:{{bg}};border-top:1px solid {{line}};padding:56px max(24px,5vw) 40px">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:340px">
+      <img src="logo.png" alt="Dazzling and Lame logo" style="height:56px;width:auto;display:block;align-self:flex-start">
+      <p style="color:{{fg3}}">Made with love, one payment at a time.</p>
+    </div>
+    <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:500">
+      <a href="#about">About</a><a href="#goal">Goals</a><a href="Contributions.dc.html">Contributions</a><a href="#members">Members</a><a href="#events">Events</a><a href="Gallery.dc.html">Gallery</a><a href="Finance.dc.html">Finance</a>
+    </nav>
+    <a href="#top" style="border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:11px 22px;font-weight:600;min-height:44px;box-sizing:border-box">Admin sign in</a>
+  </div>
+  <div style="max-width:1200px;margin:36px auto 0;color:#8f877a;font-size:14px">Dazzling and Lame. A private circle of friends.</div>
+</footer>
+
+</div>

@@ -1,0 +1,109 @@
+<div style="width:100%;background:{{bg}};color:{{fg}};font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.55">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:18px max(24px,5vw);border-bottom:1px solid {{line}}">
+    <a href="Main.dc.html" aria-label="Dazzling and Lame home" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="logo.png" alt="Dazzling and Lame logo" style="height:52px;width:auto;display:block"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:{{hi}};line-height:1">Dazzling &amp; Lame</span></a>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-weight:500"><a href="Main.dc.html">Home</a><a href="Members.dc.html">Members</a><a href="Contributions.dc.html">Contributions</a><a href="Events.dc.html" style="color:{{accent}}">Events</a><a href="Gallery.dc.html">Gallery</a><a href="Finance.dc.html">Finance</a></nav>
+    <div role="group" aria-label="Colour theme" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+      <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+        <button type="button" onClick="{{t.pick}}" aria-label="{{t.label}} theme" title="{{t.label}}" aria-pressed="{{t.on}}" style="width:30px;height:30px;padding:0;border-radius:50%;border:2px solid {{bg}};cursor:pointer;background:{{t.color}};box-shadow:{{t.ring}}"></button>
+      </sc-for><span aria-hidden="true" style="width:1px;height:20px;background:{{line2}};margin:0 4px"></span><button type="button" onClick="{{modeLight}}" aria-pressed="{{lgOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{lgBg}};color:{{lgFg}}">Light</button><button type="button" onClick="{{modeDark}}" aria-pressed="{{dmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{dmBg}};color:{{dmFg}}">Dark</button><button type="button" onClick="{{modeNight}}" aria-pressed="{{nmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{nmBg}};color:{{nmFg}}">Night</button>
+    </div>
+  </header>
+  <section style="padding:72px max(24px,5vw) 40px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+      <span style="align-self:flex-start;border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">{{badgeText}}</span>
+      <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(52px,8vw,104px);line-height:.95">{{evName}}</h1>
+      <p style="max-width:620px;color:{{fg2}}">A day together at the land. Tell us if you are coming so we can plan food, transport and the budget.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 32px;color:{{fg2}};font-weight:500"><span>{{evDateText}}</span><span>{{evPlace}}</span><span style="color:{{accent}};font-weight:700">{{countdown}}</span></div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 40px">
+    <div style="max-width:1200px;margin:0 auto;background:{{card}};border:1px solid {{line}};border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1">Set the event</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:{{fg3}};text-transform:uppercase;letter-spacing:.08em">Event name<input type="text" value="{{evNameIn}}" placeholder="Event name" onInput="{{setName}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:44px;box-sizing:border-box;width:100%;min-width:0"></label>
+        <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:{{fg3}};text-transform:uppercase;letter-spacing:.08em">Date<input type="date" value="{{evDate}}" placeholder="" onInput="{{setDate}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:44px;box-sizing:border-box;width:100%;min-width:0"></label>
+        <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:{{fg3}};text-transform:uppercase;letter-spacing:.08em">Place<input type="text" value="{{evPlaceIn}}" placeholder="Gomoa Wonda land" onInput="{{setPlace}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:44px;box-sizing:border-box;width:100%;min-width:0"></label>
+        <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:{{fg3}};text-transform:uppercase;letter-spacing:.08em">Budget (₵)<input type="number" min="0" value="{{evBudgetIn}}" placeholder="500" onInput="{{setBudget}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:44px;box-sizing:border-box;width:100%;min-width:0"></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div style="display:{{finAskD}};gap:12px;flex-wrap:wrap"><button type="button" onClick="{{resetEvent}}" style="font:inherit;font-weight:600;background:transparent;color:{{fg}};border:1px solid {{fg}};border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer">Reset event details</button><button type="button" onClick="{{askFinish}}" style="font:inherit;font-weight:600;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer">Finish this event</button></div><div style="display:{{finSureD}};flex-wrap:wrap;gap:12px;align-items:center"><span>Save this event to Past events and start a new one?</span><button type="button" onClick="{{doFinish}}" style="font:inherit;font-weight:600;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer">Yes, finish it</button><button type="button" onClick="{{cancelFinish}}" style="font:inherit;font-weight:600;background:transparent;color:{{fg}};border:1px solid {{fg}};border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer">Keep it</button></div></div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Event budget</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{budgetText}}</div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Per person going</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{perPerson}}</div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Going</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">{{goingCount}} <span style="font-size:22px;color:{{accent}}">of 10</span></div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Maybe</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">{{maybeCount}}</div></div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Past events</h2>
+      <p style="color:{{fg3}};font-size:15px">{{pastNote}}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px">
+        <sc-for list="{{pastEvents}}" as="p">
+          <div style="display:flex;flex-direction:column;gap:10px;background:{{card}};border:1px solid {{line}};border-radius:18px;padding:22px;min-width:0">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;text-transform:uppercase;line-height:1;overflow-wrap:anywhere">{{p.name}}</div>
+            <div style="color:{{fg2}}">{{p.dateText}}</div>
+            <div style="color:{{fg2}}">{{p.place}}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 20px;color:{{fg2}}"><span>{{p.going}} went</span><span>Budget ₵{{p.budget}}</span><span>Spent ₵{{p.spent}}</span></div>
+            <div style="color:{{fg3}};font-size:15px">{{p.who}}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="Gallery.dc.html" style="color:{{accent}};font-weight:600;text-decoration:underline">Add photos in the Gallery</a><button type="button" onClick="{{p.remove}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Remove</button></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Event flyers</h2>
+      <label style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:{{accent}};color:{{onAccent}};font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box;cursor:pointer">Upload a flyer<input type="file" accept="image/*" multiple onChange="{{addFlyer}}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>
+      <p style="color:{{fg3}};font-size:15px">{{flyerNote}}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <sc-for list="{{flyers}}" as="f">
+          <div style="flex:1 1 280px;max-width:420px;min-width:0;display:flex;flex-direction:column;gap:10px">
+            <img src="{{f.src}}" alt="Event flyer" style="width:100%;height:auto;border-radius:16px;display:block;border:1px solid {{line}}">
+            <button type="button" onClick="{{f.remove}}" style="font:inherit;align-self:flex-start;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer">Remove</button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="background:{{deep}};padding:72px max(24px,5vw)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Who is coming?</h2>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{people}}" as="m">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:{{card}};border:1px solid {{line}};border-radius:14px;padding:14px 20px">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-weight:700;font-size:24px;text-transform:uppercase">{{m.name}}</span>
+            <div role="group" aria-label="RSVP" style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" onClick="{{m.goYes}}" aria-pressed="{{m.isYes}}" style="font:inherit;font-weight:600;cursor:pointer;min-height:42px;padding:8px 20px;border-radius:999px;border:1px solid {{accent}};background:{{m.yesBg}};color:{{m.yesInk}}">Going</button>
+              <button type="button" onClick="{{m.goMaybe}}" aria-pressed="{{m.isMaybe}}" style="font:inherit;font-weight:600;cursor:pointer;min-height:42px;padding:8px 20px;border-radius:999px;border:1px solid {{line2}};background:{{m.maybeBg}};color:{{m.maybeInk}}">Maybe</button>
+              <button type="button" onClick="{{m.goNo}}" aria-pressed="{{m.isNo}}" style="font:inherit;font-weight:600;cursor:pointer;min-height:42px;padding:8px 20px;border-radius:999px;border:1px solid {{line2}};background:{{m.noBg}};color:{{m.noInk}}">Can't make it</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="background:{{paper}};color:#111;padding:72px max(24px,5vw)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 64px">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">The plan</h2>
+        <ul style="margin:0;padding-left:22px;color:#3f392f;display:{{planViewD}};flex-direction:column;gap:8px"><sc-for list="{{planItems}}" as="it"><li>{{it.t}}</li></sc-for></ul>
+        <div style="display:{{planViewD}};gap:10px"><button type="button" onClick="{{planEdit}}" style="font:inherit;background:transparent;color:#111;border:1px solid #3f392f;border-radius:999px;padding:6px 20px;min-height:44px;cursor:pointer;font-weight:600">Edit</button></div>
+        <div style="display:{{planEditD}};flex-direction:column;gap:12px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5b5348;text-transform:uppercase;letter-spacing:.08em">Edit this list, one item per line<textarea rows="5" onInput="{{setPlan}}" style="font:inherit;font-size:16px;text-transform:none;letter-spacing:0;background:#fff;color:#111;border:1px solid #cfc6b4;border-radius:10px;padding:10px 12px;box-sizing:border-box;width:100%;min-width:0;resize:vertical">{{planText}}</textarea></label><div style="display:flex;gap:10px"><button type="button" onClick="{{planSave}}" style="font:inherit;background:#111;color:#fff;border:0;border-radius:999px;padding:6px 24px;min-height:44px;cursor:pointer;font-weight:600">Save</button></div></div>
+      </div>
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">What to bring</h2>
+        <ul style="margin:0;padding-left:22px;color:#3f392f;display:{{bringViewD}};flex-direction:column;gap:8px"><sc-for list="{{bringItems}}" as="it"><li>{{it.t}}</li></sc-for></ul>
+        <div style="display:{{bringViewD}};gap:10px"><button type="button" onClick="{{bringEdit}}" style="font:inherit;background:transparent;color:#111;border:1px solid #3f392f;border-radius:999px;padding:6px 20px;min-height:44px;cursor:pointer;font-weight:600">Edit</button></div>
+        <div style="display:{{bringEditD}};flex-direction:column;gap:12px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5b5348;text-transform:uppercase;letter-spacing:.08em">Edit this list, one item per line<textarea rows="5" onInput="{{setBring}}" style="font:inherit;font-size:16px;text-transform:none;letter-spacing:0;background:#fff;color:#111;border:1px solid #cfc6b4;border-radius:10px;padding:10px 12px;box-sizing:border-box;width:100%;min-width:0;resize:vertical">{{bringText}}</textarea></label><div style="display:flex;gap:10px"><button type="button" onClick="{{bringSave}}" style="font:inherit;background:#111;color:#fff;border:0;border-radius:999px;padding:6px 24px;min-height:44px;cursor:pointer;font-weight:600">Save</button></div></div>
+      </div>
+    </div>
+  </section>
+  <footer style="padding:40px max(24px,5vw);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;max-width:1200px;margin:0 auto;box-sizing:border-box">
+    <a href="Main.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">← Back to home</a>
+    <a href="Contributions.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">Contributions →</a>
+  </footer>
+</div>

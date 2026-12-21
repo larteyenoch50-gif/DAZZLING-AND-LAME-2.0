@@ -8,6 +8,7 @@ export var firebaseConfig = {
 export var ADMIN_EMAIL = "larteyenoch50@gmail.com";
 export var P = 'v2_'; // every collection of this site starts with v2_ so the old site is untouched
 
+export var DEL = { __del: true };
 function uid() { return Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4); }
 
 async function firebase() {
@@ -30,7 +31,10 @@ async function firebase() {
     subDoc: function (path, cb, err) {
       return F.onSnapshot(F.doc(fs, P + path), function (s) { cb(s.exists() ? s.data() : null); }, err);
     },
-    set: function (path, data, merge) { return F.setDoc(F.doc(fs, P + path), data, merge ? { merge: true } : {}); },
+    set: function (path, data, merge) {
+      var d = {}; Object.keys(data).forEach(function (k) { d[k] = data[k] && data[k].__del ? F.deleteField() : data[k]; });
+      return F.setDoc(F.doc(fs, P + path), d, merge ? { merge: true } : {});
+    },
     add: async function (coll, data) { var r = await F.addDoc(F.collection(fs, P + coll), data); return r.id; },
     del: function (path) { return F.deleteDoc(F.doc(fs, P + path)); },
     get: async function (path) { var s = await F.getDoc(F.doc(fs, P + path)); return s.exists() ? s.data() : null; }
@@ -65,7 +69,9 @@ function demo() {
     },
     set: async function (path, data, merge) {
       var p = part(path); store[p[0]] = store[p[0]] || {};
-      store[p[0]][p[1]] = merge ? Object.assign({}, store[p[0]][p[1]] || {}, JSON.parse(JSON.stringify(data))) : JSON.parse(JSON.stringify(data)); save();
+      var cur = merge ? Object.assign({}, store[p[0]][p[1]] || {}) : {};
+      Object.keys(data).forEach(function (k) { if (data[k] && data[k].__del) delete cur[k]; else cur[k] = JSON.parse(JSON.stringify(data[k])); });
+      store[p[0]][p[1]] = cur; save();
     },
     add: async function (coll, data) { var id = uid(); store[coll] = store[coll] || {}; store[coll][id] = JSON.parse(JSON.stringify(data)); save(); return id; },
     del: async function (path) { var p = part(path); if (store[p[0]]) delete store[p[0]][p[1]]; save(); },

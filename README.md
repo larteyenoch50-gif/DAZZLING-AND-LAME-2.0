@@ -1,5 +1,7 @@
-# Dazzling & Lame (new site)
-Members-only site. Plain files, no build step: `index.html`, `app.js`, `data.js`, `logo.png`.
-Uses Firebase project `dazzling-and-lame-58840`; every collection starts with `v2_`.
-Add the rules in `firestore-rules-to-add.txt` in the Firebase console.
-Add `?demo=1` to the address to try it with fake data in your own browser only.
+# Dazzling & Lame (members-only site)
+
+Same pages and look as the design prototype, with sign-in and saving on top.
+- `pages/` the prototype pages. `engine.js` + `store.js` + `app.js` run them on Firebase.
+- Collections all start with `v2_` so the old site is untouched. Rules: `firestore-rules-to-add.txt`.
+- Admin email is set in `data.js`. Test without Firebase: add `?demo=1` to the address.
+- Never put member emails or phone numbers in these files; they live in the database only.

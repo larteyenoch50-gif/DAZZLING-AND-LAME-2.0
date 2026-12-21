@@ -1,0 +1,136 @@
+<div style="width:100%;background:{{bg}};color:{{fg}};font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.55">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:18px max(24px,5vw);border-bottom:1px solid {{line}}">
+    <a href="Main.dc.html" aria-label="Dazzling and Lame home" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="logo.png" alt="Dazzling and Lame logo" style="height:52px;width:auto;display:block"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:{{hi}};line-height:1">Dazzling &amp; Lame</span></a>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-weight:500"><a href="Main.dc.html">Home</a><a href="Members.dc.html">Members</a><a href="Contributions.dc.html">Contributions</a><a href="Events.dc.html">Events</a><a href="Gallery.dc.html">Gallery</a><a href="Finance.dc.html" style="color:{{accent}}">Finance</a></nav>
+    <div role="group" aria-label="Colour theme" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+      <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+        <button type="button" onClick="{{t.pick}}" aria-label="{{t.label}} theme" title="{{t.label}}" aria-pressed="{{t.on}}" style="width:30px;height:30px;padding:0;border-radius:50%;border:2px solid {{bg}};cursor:pointer;background:{{t.color}};box-shadow:{{t.ring}}"></button>
+      </sc-for><span aria-hidden="true" style="width:1px;height:20px;background:{{line2}};margin:0 4px"></span><button type="button" onClick="{{modeLight}}" aria-pressed="{{lgOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{lgBg}};color:{{lgFg}}">Light</button><button type="button" onClick="{{modeDark}}" aria-pressed="{{dmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{dmBg}};color:{{dmFg}}">Dark</button><button type="button" onClick="{{modeNight}}" aria-pressed="{{nmOn}}" style="font:inherit;font-size:13px;font-weight:600;padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer;border:1px solid {{line2}};background:{{nmBg}};color:{{nmFg}}">Night</button>
+    </div>
+  </header>
+  <section style="padding:72px max(24px,5vw) 40px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+      <span style="align-self:flex-start;border:1px solid {{accent}};color:{{accent}};border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Money matters</span>
+      <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(52px,8vw,104px);line-height:.95">Finance</h1>
+      <p style="max-width:640px;color:{{fg2}}">Where the group's money stands: what came in, what was spent, what is left, our budgets and what we own. Contributions from members are counted automatically.</p>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Collected from members</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{collectedText}}</div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Other income</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{incomeText}}</div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Total in account</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{accountText}}</div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Spent</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{spentText}}</div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{accent}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Amount left</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1;color:{{balanceColor}}">₵{{balanceText}}</div></div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Budgets</h2>
+      <p style="color:{{fg3}};font-size:15px">Give each purpose a budget. Spending with the same category is counted against it. The event budget comes from the Events page.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{budgetRows}}" as="b">
+          <div style="background:{{card}};border:1px solid {{line}};border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="display:{{b.viewD}};flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;text-transform:uppercase;line-height:1">{{b.cat}}</div>
+              <div style="color:{{fg2}}">Budget ₵{{b.amtText}} · Spent ₵{{b.spentText}} · <span style="color:{{b.color}};font-weight:700">{{b.leftLabel}}</span></div>
+            </div>
+            <div style="height:10px;border-radius:999px;background:{{track}};overflow:hidden"><div style="width:{{b.pct}}%;height:100%;background:{{b.color}};border-radius:999px"></div></div>
+            <div style="display:{{b.viewD}};flex-wrap:wrap;gap:10px">
+              <button type="button" onClick="{{b.edit}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Edit</button>
+              <button type="button" onClick="{{b.askDel}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;display:{{b.delBtn}}">Delete</button>
+            </div>
+            <div style="display:{{b.editD}};flex-wrap:wrap;gap:10px;align-items:center">
+              <input type="text" value="{{b.eName}}" onInput="{{b.setName}}" aria-label="Budget name" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:2 1 180px;display:{{b.nameShow}}">
+              <input type="number" inputmode="decimal" min="0" value="{{b.eAmt}}" onInput="{{b.setAmt}}" aria-label="Budget amount" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:1 1 130px">
+              <button type="button" onClick="{{b.save}}" style="font:inherit;background:{{accent}};color:{{onAccent}};font-weight:600;border:0;border-radius:999px;padding:6px 18px;min-height:40px;cursor:pointer">Save</button>
+              <button type="button" onClick="{{b.cancel}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Cancel</button>
+            </div>
+            <div style="display:{{b.delD}};flex-wrap:wrap;gap:10px;align-items:center">
+              <span>Delete this budget?</span>
+              <button type="button" onClick="{{b.confirmDel}}" style="font:inherit;background:{{accent}};color:{{onAccent}};font-weight:600;border:0;border-radius:999px;padding:6px 18px;min-height:40px;cursor:pointer">Yes, delete</button>
+              <button type="button" onClick="{{b.cancel}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Keep it</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <input type="text" placeholder="Budget name, e.g. Food" value="{{bCat}}" onInput="{{setBCat}}" aria-label="Budget name" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:2 1 200px">
+        <input type="number" inputmode="decimal" min="0" placeholder="Amount (₵)" value="{{bAmt}}" onInput="{{setBAmt}}" aria-label="Budget amount" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:1 1 140px">
+        <button type="button" onClick="{{addBudget}}" style="font:inherit;background:{{accent}};color:{{onAccent}};font-weight:600;border:0;border-radius:999px;padding:0 26px;min-height:46px;cursor:pointer">Add budget</button>
+      </div>
+    </div>
+  </section>
+  <section style="background:{{deep}};padding:56px max(24px,5vw)">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Spending &amp; income</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <select onChange="{{setFType}}" aria-label="Type" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:1 1 150px"><option value="spend" selected="{{isSpend}}">Spending</option><option value="income" selected="{{isIncome}}">Other income</option></select>
+        <select onChange="{{setFCat}}" aria-label="Category" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:1 1 180px"><sc-for list="{{catOptions}}" as="o"><option value="{{o.v}}" selected="{{o.sel}}">{{o.v}}</option></sc-for></select>
+        <input type="number" inputmode="decimal" min="0" placeholder="Amount (₵)" value="{{fAmt}}" onInput="{{setFAmt}}" aria-label="Amount" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:1 1 140px">
+        <input type="text" placeholder="Note, e.g. Transport to Wonda" value="{{fNote}}" onInput="{{setFNote}}" aria-label="Note" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:2 1 220px">
+        <button type="button" onClick="{{addEntry}}" style="font:inherit;background:{{accent}};color:{{onAccent}};font-weight:600;border:0;border-radius:999px;padding:0 26px;min-height:46px;cursor:pointer">Add</button>
+      </div>
+      <p style="color:{{fg3}};font-size:15px">{{entryNote}}</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{entries}}" as="e">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:{{card}};border:1px solid {{line}};border-radius:14px;padding:14px 18px">
+            <div style="min-width:0;flex:1 1 240px"><div style="font-weight:600">{{e.note}}</div><div style="color:{{fg3}};font-size:14px">{{e.cat}} · {{e.t}}</div></div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:{{e.color}}">{{e.sign}}₵{{e.amtText}}</div>
+            <button type="button" onClick="{{e.remove}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Remove</button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="padding:56px max(24px,5vw) 72px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Assets</h2>
+      <p style="color:{{fg3}};font-size:15px">Things the group owns, such as tents or speakers, with how many items we have. Add a picture of each as a record.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Assets (items)</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">{{assetsText}}</div></div>
+      <div style="flex:1 1 220px;background:{{card}};border:1px solid {{line}};border-radius:16px;padding:24px"><div style="color:{{fg3}};font-size:14px;text-transform:uppercase;letter-spacing:.1em">Assets cost</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:1.1">₵{{assetsCostText}}</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-for list="{{assets}}" as="a">
+          <div style="background:{{card}};border:1px solid {{line}};border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0">
+            <img src="{{a.photo}}" alt="" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:12px;display:{{a.photoShow}};border:1px solid {{line}}">
+            <div style="font-weight:600;overflow-wrap:anywhere">{{a.name}}</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1;color:{{accent}}">{{a.qtyText}}</div>
+            <div style="color:{{fg2}};font-size:15px">{{a.costText}}</div>
+            <button type="button" onClick="{{a.remove}}" style="font:inherit;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;align-self:flex-start">Remove</button>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <input type="text" placeholder="Asset name, e.g. Speaker" value="{{aName}}" onInput="{{setAName}}" aria-label="Asset name" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:2 1 200px">
+        <input type="number" inputmode="decimal" min="0" placeholder="Number of items" value="{{aVal}}" onInput="{{setAVal}}" aria-label="Number of items" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:1 1 140px">
+        <input type="number" inputmode="decimal" min="0" placeholder="Cost of each (₵)" value="{{aCost}}" onInput="{{setACost}}" aria-label="Cost of each item" style="font:inherit;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:12px;min-height:46px;padding:0 14px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0;flex:1 1 140px">
+        <label style="font:inherit;display:inline-flex;align-items:center;border:1px solid {{line2}};border-radius:999px;padding:0 22px;min-height:46px;box-sizing:border-box;cursor:pointer">{{aPicLabel}}<input type="file" accept="image/*" onChange="{{setAPic}}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>
+        <button type="button" onClick="{{addAsset}}" style="font:inherit;background:{{accent}};color:{{onAccent}};font-weight:600;border:0;border-radius:999px;padding:0 26px;min-height:46px;cursor:pointer">Add asset</button>
+      </div>
+    </div>
+  </section>
+  <section style="padding:0 max(24px,5vw) 56px">
+    <div style="max-width:1200px;margin:0 auto;background:{{card}};border:1px solid {{line}};border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">Monthly statement</h2>
+      <p style="color:{{fg2}};max-width:640px">Pick a month to see what came in and what went out, then download it as a PDF or an Excel file.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:{{fg3}};text-transform:uppercase;letter-spacing:.08em">Month<input type="month" value="{{statMonth}}" onChange="{{setStatMonth}}" style="font:inherit;font-size:18px;background:{{bg}};color:{{fg}};border:1px solid {{line2}};border-radius:10px;padding:8px 12px;min-height:46px;box-sizing:border-box;color-scheme:{{scheme}};min-width:0"></label>
+        <button type="button" onClick="{{makeStatement}}" style="font:inherit;font-weight:700;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:12px 26px;min-height:48px;cursor:pointer">Download PDF statement</button>
+        <button type="button" onClick="{{makeExcel}}" style="font:inherit;font-weight:700;background:transparent;color:{{fg}};border:1px solid {{accent}};border-radius:999px;padding:12px 26px;min-height:48px;cursor:pointer">Download Excel statement</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 200px;background:{{bg}};border:1px solid {{line}};border-radius:14px;padding:18px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Payments from members</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1.1">{{statPay}}</div></div>
+        <div style="flex:1 1 200px;background:{{bg}};border:1px solid {{line}};border-radius:14px;padding:18px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Other income</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1.1">{{statInc}}</div></div>
+        <div style="flex:1 1 200px;background:{{bg}};border:1px solid {{line}};border-radius:14px;padding:18px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Spendings</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1.1">{{statSp}}</div></div>
+        <div style="flex:1 1 200px;background:{{bg}};border:1px solid {{line}};border-radius:14px;padding:18px"><div style="color:{{fg3}};font-size:13px;text-transform:uppercase;letter-spacing:.08em">Net for {{statLabel}}</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1.1;color:{{statNetColor}}">{{statNet}}</div></div>
+      </div>
+      <p style="color:{{fg3}};font-size:15px">{{statCounts}} <span style="color:{{accent}};font-weight:600">{{statMsg}}</span></p>
+    </div>
+  </section>
+  <footer style="padding:40px max(24px,5vw);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;max-width:1200px;margin:0 auto;box-sizing:border-box">
+    <a href="Gallery.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">← Gallery</a>
+    <a href="Main.dc.html" style="color:{{accent}};font-weight:600;min-height:44px;display:inline-flex;align-items:center">Back to home →</a>
+  </footer>
+</div>
