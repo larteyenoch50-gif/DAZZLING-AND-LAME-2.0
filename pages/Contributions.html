@@ -15,19 +15,6 @@
       <p style="max-width:620px;color:{{fg2}}">The yearly target is shared out between the members. Each person works toward their own target and pays whenever they can, whether that is on a Saturday or any other day.</p>
     </div>
   </section>
-  <section style="padding:0 max(24px,5vw) 56px;display:{{remD}}">
-    <div style="max-width:1200px;margin:0 auto;background:{{card}};border:1px solid #FF8A6B;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
-      <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1;color:#FF8A6B">Reminders: {{remCount}} behind on payments</h3>
-      <p style="margin:0;color:{{fg3}};font-size:15px">These members are behind their pace. Copy a reminder and send it to them on WhatsApp or SMS.</p>
-      <div style="display:flex;flex-direction:column">
-        <sc-for list="{{reminders}}" as="r"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid {{line}}">
-          <span style="min-width:0"><b>{{r.name}}</b><br><span style="font-size:14px;color:{{fg3}}">{{r.line}}</span></span>
-          <button type="button" onClick="{{r.copy}}" style="font:inherit;font-size:14px;font-weight:600;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">{{r.btn}}</button>
-        </div></sc-for>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="button" onClick="{{copyAllRem}}" style="font:inherit;font-weight:700;background:{{accent}};color:{{onAccent}};border:0;border-radius:999px;padding:10px 24px;min-height:46px;cursor:pointer">Copy one reminder for everyone</button><span style="color:{{fg3}};font-size:15px">{{remMsg}}</span></div>
-    </div>
-  </section>
   <section style="padding:0 max(24px,5vw) 56px">
     <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
       <div style="display:flex;flex-wrap:wrap;gap:20px">
