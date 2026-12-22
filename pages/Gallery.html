@@ -25,11 +25,18 @@
       <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1">All photos</h2>
       <label style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:{{accent}};color:{{onAccent}};font-weight:600;padding:14px 28px;border-radius:999px;min-height:48px;box-sizing:border-box;cursor:pointer">Upload photos<input type="file" accept="image/*" multiple onChange="{{addPhoto}}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>
       <p style="color:{{fg3}};font-size:15px">{{galNote}}</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px">
-        <sc-for list="{{photos}}" as="f">
-          <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
-            <img src="{{f.src}}" alt="Gallery photo" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:14px;display:block;border:1px solid {{line}}">
-            <button type="button" onClick="{{f.remove}}" style="font:inherit;align-self:flex-start;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Remove</button>
+      <div style="display:flex;flex-direction:column;gap:36px">
+        <sc-for list="{{groups}}" as="g">
+          <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+            <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:1px solid {{line}};padding-bottom:10px">{{g.label}}<span style="font-family:'Barlow',system-ui,sans-serif;font-weight:500;font-size:15px;text-transform:none;color:{{fg3}}">{{g.countText}}</span></h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px">
+              <sc-for list="{{g.photos}}" as="f">
+                <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                  <img src="{{f.src}}" alt="Gallery photo" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:14px;display:block;border:1px solid {{line}}">
+                  <button type="button" onClick="{{f.remove}}" style="font:inherit;align-self:flex-start;background:transparent;color:{{fg}};border:1px solid {{line2}};border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer">Remove</button>
+                </div>
+              </sc-for>
+            </div>
           </div>
         </sc-for>
       </div>

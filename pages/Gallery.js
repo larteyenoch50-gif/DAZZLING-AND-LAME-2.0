@@ -86,7 +86,16 @@ class Component extends DCLogic {
     vals.slides = gal.map(function (src, i) { return { src: src, op: i === gi ? '1' : '0' }; });
     vals.slideNote = gal.length ? '' : 'No gallery photos yet. Add some on the Gallery page.';
     vals.slideCount = gal.length ? (gi + 1) + ' / ' + gal.length : '';
-    vals.photos = gal.map(function (src, i) { return { src: src, remove: function () { var a = (self.dlGet().gallery || []).slice(); a.splice(i, 1); self.dlPatch({ gallery: a }); } }; });
+    var dates = this.dlGet().galleryDates || [], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var label = function (d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); if (!m) return 'Earlier photos'; var x = new Date(+m[1], +m[2] - 1, +m[3]); return DAY[x.getDay()] + ', ' + x.getDate() + ' ' + MON[x.getMonth()] + ' ' + x.getFullYear(); };
+    var by = {}, keys = [];
+    gal.forEach(function (src, i) {
+      var d = dates[i] || '';
+      if (!by[d]) { by[d] = []; keys.push(d); }
+      by[d].push({ src: src, remove: function () { var st = self.dlGet(), a = (st.gallery || []).slice(), ds = (st.galleryDates || []).slice(); while (ds.length < a.length) ds.push(''); a.splice(i, 1); ds.splice(i, 1); self.dlPatch({ gallery: a, galleryDates: ds }); } });
+    });
+    keys.sort(function (x, y) { return x === y ? 0 : !x ? 1 : !y ? -1 : (x < y ? 1 : -1); });
+    vals.groups = keys.map(function (d) { var n = by[d].length; return { label: label(d), countText: n + ' photo' + (n > 1 ? 's' : ''), photos: by[d] }; });
     vals.galNote = gal.length ? gal.length + ' photo' + (gal.length > 1 ? 's' : '') + '.' : 'No photos yet. Press Upload photos to add some.';
     vals.addPhoto = function (e) {
       var files = e && e.target && e.target.files ? Array.prototype.slice.call(e.target.files) : [];
@@ -98,7 +107,7 @@ class Component extends DCLogic {
             var k = Math.min(1, 1200 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
             cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
             cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-            var a = (self.dlGet().gallery || []).slice(); a.push(cv.toDataURL('image/jpeg', 0.75)); self.dlPatch({ gallery: a });
+            var st = self.dlGet(), a = (st.gallery || []).slice(), ds = (st.galleryDates || []).slice(), n = new Date(), z = function (v) { return (v < 10 ? '0' : '') + v; }; while (ds.length < a.length) ds.push(''); a.push(cv.toDataURL('image/jpeg', 0.75)); ds.push(n.getFullYear() + '-' + z(n.getMonth() + 1) + '-' + z(n.getDate())); self.dlPatch({ gallery: a, galleryDates: ds });
           };
           im.src = fr.result;
         };

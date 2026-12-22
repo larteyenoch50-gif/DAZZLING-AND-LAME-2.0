@@ -1,5 +1,5 @@
 // Turns the shared database into the "state object" the prototype pages expect, and turns their changes back into saves.
-import { DEL } from './data.js?v=7';
+import { DEL } from './data.js?v=8';
 
 var DEFAULT_PHOTO = { Priscy: 'img/8074675414654e3c3ea0d259602fd97e.jpg', Erica: 'img/c3d5f7313ce4a7a9aeca02be11585503.jpg', Mercy: 'img/3718c504ac46f65af8709d66a6a5a1c8.jpg', Joe: 'img/38d4324007e8b6cca1ce687fb65f77b6.jpg', Esther: 'img/6e37315686b3261f12f43ae922fac3af.jpg', Sami: 'img/8daaed51e8f07de58cc0afc6aa73fc95.jpg', 'Naa Shika': 'img/78e9b7449fb18ed4f5e5b58ac5f05956.jpg', Franka: 'img/0ef92f82f016d04cb2c2ce586181754c.jpg', Enoch: 'img/ee6b2a512d03416388bde16cc7f87807.jpg' };
 export var CFG_KEYS = ['goal', 'target', 'overrides', 'evName', 'evDate', 'evPlace', 'evBudget', 'evPlan', 'evBring', 'finBudgets', 'targetSavedAt', 'mtgDay', 'mtgClock', 'mtgVenue', 'mtgAgenda'];
@@ -42,6 +42,7 @@ export function createStore(DB, env) {
     var strip = function (o) { var c = Object.assign({}, o); delete c.id; delete c.at; delete c.kind; return c; };
     meta.gal = raw.gallery.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).map(function (g) { return { id: g.id, at: g.at || 0, item: g.data }; });
     st.gallery = meta.gal.map(function (g) { return g.item; });
+    st.galleryDates = meta.gal.map(function (g) { if (!g.at) return ''; var d = new Date(g.at), z = function (v) { return (v < 10 ? '0' : '') + v; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); });
     meta.fly = ev('flyer').sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).map(function (g) { return { id: g.id, at: g.at || 0, item: g.data }; });
     st.flyers = meta.fly.map(function (g) { return g.item; });
     meta.past = ev('past').sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).map(function (g) { return { id: g.id, at: g.at || 0, item: strip(g) }; });
@@ -129,7 +130,7 @@ export function createStore(DB, env) {
       else if (k === 'flyers') { if (!needAdmin()) return; sync(meta.fly, v, String, function (it, at) { run(DB.add('events', { kind: 'flyer', data: it, at: at })); }, function (id) { run(DB.del('events/' + id)); }); }
       else if (k === 'pastEvents') { if (!needAdmin()) return; sync(meta.past, v, J, function (it, at) { run(DB.add('events', Object.assign({}, it, { kind: 'past', at: at }))); }, function (id) { run(DB.del('events/' + id)); }); }
       else if (k === 'finAssets') { if (!needAdmin()) return; sync(meta.asset, v, J, function (it, at) { run(DB.add('events', Object.assign({}, it, { kind: 'asset', at: at }))); }, function (id) { run(DB.del('events/' + id)); }); }
-      else if (k === 'paid' || k === 'talents') { /* worked out from the other data */ }
+      else if (k === 'paid' || k === 'talents' || k === 'galleryDates') { /* worked out from the other data */ }
       else localP[k] = v;
     });
     Object.keys(localP).forEach(function (k) { if (localP[k] === undefined) delete local[k]; else local[k] = localP[k]; });
