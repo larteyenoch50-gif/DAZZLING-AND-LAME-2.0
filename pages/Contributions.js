@@ -92,7 +92,7 @@ class Component extends DCLogic {
     vals.weeksLeft = String(c.weeks); vals.paceText = c.fmt(Math.ceil(pace)); vals.sharesText = c.fmt(c.totalShares);
     vals.shareVerdict = c.goal <= 0 ? 'Set a yearly target to see how the shares add up.' : Math.abs(diff) < 0.5 ? 'The shares add up to the full yearly target of ₵' + c.fmt(c.goal) + '.' : diff > 0 ? 'The shares are ₵' + c.fmt(diff) + ' short of the target.' : 'The shares are ₵' + c.fmt(-diff) + ' over the target.';
     vals.setGoal = function (e) { self.dlPatch({ draftGoal: val(e) }); };
-    vals.setTarget = function (e) { self.dlPatch({ draftTarget: val(e) }); };
+    vals.setTarget = function (e) { if (!val(e)) return; self.dlPatch({ draftTarget: val(e) }); };
     vals.saveTarget = function () {
       var cur = self.dlGet(), p = { targetSavedAt: Date.now(), draftGoal: undefined, draftTarget: undefined };
       if (cur.draftGoal !== undefined) p.goal = cur.draftGoal;

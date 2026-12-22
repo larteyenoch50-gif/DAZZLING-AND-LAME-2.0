@@ -127,7 +127,7 @@ class Component extends DCLogic {
     vals.budgetText = c.fmt(bud);
     vals.setName = function (e) { self.dlPatch({ evName: val(e) }); };
     vals.setPlace = function (e) { self.dlPatch({ evPlace: val(e) }); };
-    vals.setDate = function (e) { self.dlPatch({ evDate: val(e) }); };
+    vals.setDate = function (e) { if (!val(e)) return; self.dlPatch({ evDate: val(e) }); };
     vals.setBudget = function (e) { self.dlPatch({ evBudget: val(e) }); };
     vals.resetEvent = function () { self.dlPatch({ evName: undefined, evPlace: undefined, evDate: undefined, evBudget: undefined }); };
     var past0 = Math.ceil((d - new Date(new Date().toDateString())) / 86400000), isPast = !isNaN(past0) && past0 < 0;
@@ -171,8 +171,8 @@ class Component extends DCLogic {
     vals.mtgD = mtgLive ? 'block' : 'none';
     vals.mtgStatus = !mtgValid ? 'No meeting is set. Pick a date and time to show a notice on the home page.' : mtgLive ? 'The notice is showing on the home page. It comes down by itself 2 hours after the start time.' : 'That meeting has passed, so the notice is hidden. Pick a new date and time to show it again.';
     vals.mtgDayVal = mtgDay; vals.mtgClockVal = mtgClock;
-    vals.setMtgDay = function (e) { self.dlPatch({ mtgDay: e.target.value }); };
-    vals.setMtgClock = function (e) { self.dlPatch({ mtgClock: e.target.value }); };
+    vals.setMtgDay = function (e) { if (!e.target.value) return; self.dlPatch({ mtgDay: e.target.value }); };
+    vals.setMtgClock = function (e) { if (!e.target.value) return; self.dlPatch({ mtgClock: e.target.value }); };
     vals.setMtgVenue = function (e) { self.dlPatch({ mtgVenue: e.target.value }); };
     vals.setMtgAgenda = function (e) { self.dlPatch({ mtgAgenda: e.target.value }); };
     vals.clearMtg = function () { self.dlPatch({ mtgDay: '', mtgClock: '' }); };

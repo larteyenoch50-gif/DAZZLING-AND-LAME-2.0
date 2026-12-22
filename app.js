@@ -7,7 +7,7 @@ var root = document.getElementById('app'), toastEl = document.getElementById('to
 var DB = null, store = null;
 var user = null, allow, ready = false, cfgRaw = {}, notes = [], contacts = [];
 var authMode = 'in', authMsg = '', form = { email: '', pass: '' }, adminMsg = '';
-var lastVals = {}, subs = [], pages = {}, insts = {}, rafId = 0, autoDone = false;
+var pendingRender = false, lastVals = {}, subs = [], pages = {}, insts = {}, rafId = 0, autoDone = false;
 var ORIGINALS = ['Priscy', 'Erica', 'Mercy', 'Mavis', 'Joe', 'Esther', 'Sami', 'Naa Shika', 'Franka', 'Enoch'];
 var ENOCH = { talent: 'INFORMATION studies and PSYCHOLOGY major [UG]', role: 'PRESIDENT', bio: 'Enoch is a calm, dedicated and insightful member of the group. He enjoys playing footbal and listening to music as well as watching movies. Enoch is an Information studies and Psychology Major at the University of Ghana, Legon. He adds a unique touch to the group through his wisdom, humility and willingness to engage.', does: 'Student [University of Ghana}\nOffice Assistant {P.C.Y.D.C.}', contact: '', done: true };
 var ROUTES = { '': 'Main', members: 'Members', pay: 'Contributions', events: 'Events', gallery: 'Gallery', finance: 'Finance', profile: 'Profile', alerts: 'Alerts' };
@@ -264,6 +264,8 @@ function adminMembers() {
 function render() {
   rafId = 0;
   if (!store) return;
+  var ae = document.activeElement;
+  if (user && ae && root.contains(ae) && ae.tagName === 'INPUT' && (ae.type === 'date' || ae.type === 'time')) { pendingRender = true; return; }
   if (!user) { root.innerHTML = loginView(); return; }
   if (!ready) { root.innerHTML = '<p style="padding:40px;color:#b9b2a6">Loading...</p>'; return; }
   if (!isAdmin() && !allow) { root.innerHTML = blockedView(); return; }
@@ -342,6 +344,7 @@ document.addEventListener('change', function (e) {
   var t = e.target.closest ? e.target.closest('[data-h-change]') : null;
   if (t && handlers[+t.getAttribute('data-h-change')]) handlers[+t.getAttribute('data-h-change')](e);
 });
+document.addEventListener('focusout', function (e) { if (pendingRender && e.target && (e.target.type === 'date' || e.target.type === 'time')) { pendingRender = false; setTimeout(function () { var a = document.activeElement; if (!(a && a.tagName === 'INPUT' && (a.type === 'date' || a.type === 'time'))) schedule(); }, 600); } });
 document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.getAttribute && e.target.getAttribute('data-form')) doAuth(); });
 window.addEventListener('hashchange', function () { window.scrollTo(0, 0); render(); });
 boot();
