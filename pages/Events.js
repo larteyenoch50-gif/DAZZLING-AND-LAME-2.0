@@ -115,7 +115,7 @@ class Component extends DCLogic {
     vals.setPlan = function (e) { self.dlPatch({ evPlan: e.target.value }); };
     vals.setBring = function (e) { self.dlPatch({ evBring: e.target.value }); };
     ['plan', 'bring'].forEach(function (k) { var ed = !!s0['ed_' + k]; vals[k + 'ViewD'] = ed ? 'none' : 'flex'; vals[k + 'EditD'] = ed ? 'flex' : 'none'; var f = {}; vals[k + 'Edit'] = function () { f['ed_' + k] = true; self.dlPatch(f); }; vals[k + 'Save'] = function () { var g = {}; g['ed_' + k] = false; self.dlPatch(g); }; });
-    vals.goingCount = String(yes); vals.maybeCount = String(maybe);
+    vals.memberTotal = String(c.NAMES.length); vals.goingCount = String(yes); vals.maybeCount = String(maybe);
     var val = function (e) { return e && e.target ? e.target.value : ''; };
     var bud = s0.evBudget !== undefined && c.num(s0.evBudget) > 0 ? c.num(s0.evBudget) : 0;
     var dateStr = s0.evDate !== undefined ? s0.evDate : '';

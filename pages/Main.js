@@ -132,6 +132,7 @@ class Component extends DCLogic {
     vals.setMtgVenue = function (e) { self.dlPatch({ mtgVenue: e.target.value }); };
     vals.setMtgAgenda = function (e) { self.dlPatch({ mtgAgenda: e.target.value }); };
     vals.clearMtg = function () { self.dlPatch({ mtgDay: '', mtgClock: '' }); };
+    vals.heroCount = String(this.dlCalc().NAMES.length);
     return vals;
   }
 }
