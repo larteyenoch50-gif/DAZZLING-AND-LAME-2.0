@@ -1,7 +1,7 @@
 // Dazzling & Lame: runs the prototype's pages exactly as designed, with logins and saving on top.
-import { connect, ADMIN_EMAIL } from './data.js';
-import { render as tpl, handlers, reset } from './engine.js';
-import { createStore } from './store.js';
+import { connect, ADMIN_EMAIL } from './data.js?v=7';
+import { render as tpl, handlers, reset } from './engine.js?v=7';
+import { createStore } from './store.js?v=7';
 
 var root = document.getElementById('app'), toastEl = document.getElementById('toast');
 var DB = null, store = null;
@@ -29,7 +29,7 @@ DCLogic.prototype.setState = function () { schedule(); };
 async function loadPages() {
   var names = ['Main', 'Members', 'Contributions', 'Events', 'Gallery', 'Finance', 'Profile'];
   await Promise.all(names.map(async function (n) {
-    var r = await Promise.all([fetch('pages/' + n + '.html'), fetch('pages/' + n + '.js')]);
+    var r = await Promise.all([fetch('pages/' + n + '.html', { cache: 'no-cache' }), fetch('pages/' + n + '.js', { cache: 'no-cache' })]);
     if (!r[0].ok || !r[1].ok) throw new Error('Missing page ' + n);
     var html = await r[0].text(), code = await r[1].text();
     var Cls = new Function('DCLogic', code + '\nreturn Component;')(DCLogic);
