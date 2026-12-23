@@ -1,7 +1,7 @@
 // Dazzling & Lame: runs the prototype's pages exactly as designed, with logins and saving on top.
-import { connect, ADMIN_EMAIL } from './data.js?v=8';
-import { render as tpl, handlers, reset } from './engine.js?v=8';
-import { createStore } from './store.js?v=8';
+import { connect, ADMIN_EMAIL } from './data.js?v=9';
+import { render as tpl, handlers, reset } from './engine.js?v=9';
+import { createStore } from './store.js?v=9';
 
 var root = document.getElementById('app'), toastEl = document.getElementById('toast');
 var DB = null, store = null;

@@ -1,6 +1,10 @@
 class Component extends DCLogic {
   dlGet() { try { var r = localStorage.getItem('dl-proto-state-v1'); if (r) return JSON.parse(r) || {}; } catch (e) {} return window.__dlMem || {}; }
   dlPatch(p) { var o = Object.assign({}, this.dlGet(), p); window.__dlMem = o; try { localStorage.setItem('dl-proto-state-v1', JSON.stringify(o)); } catch (e) {} this.setState({ _v: Date.now() }); }
+  dlStart() {
+    var s = this.dlGet(), d = s.targetStart ? new Date(s.targetStart + 'T00:00:00') : (s.targetSavedAt ? new Date(new Date(s.targetSavedAt).toDateString()) : new Date(new Date().toDateString()));
+    return isNaN(d) ? new Date(new Date().toDateString()) : d;
+  }
   dlSync() {
     if (this._dlSync) return; this._dlSync = true;
     var self = this, last = JSON.stringify(this.dlGet());
@@ -63,7 +67,7 @@ class Component extends DCLogic {
     var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var end = new Date(target + 'T00:00:00');
     var targetText = isNaN(end) ? '' : end.getDate() + ' ' + months[end.getMonth()] + ' ' + end.getFullYear();
-    var start = new Date('2026-12-14T00:00:00');
+    var start = this.dlStart();
     var weeks = isNaN(end) ? 0 : Math.max(0, Math.ceil((end - start) / 604800000));
     var pct = goal > 0 ? Math.min(100, saved / goal * 100) : 0;
     return { NAMES: NAMES, num: num, fmt: fmt, goal: goal, target: target, targetText: targetText, equal: equal, saved: saved,
@@ -87,21 +91,25 @@ class Component extends DCLogic {
     vals.pctBar = c.pctBar; vals.pctText = c.pctText;
     vals.goal = s0.draftGoal !== undefined ? s0.draftGoal : (s0.goal !== undefined ? s0.goal : '0');
     vals.target = s0.draftTarget !== undefined ? s0.draftTarget : c.target;
-    var dirty = s0.draftGoal !== undefined || s0.draftTarget !== undefined;
+    var dirty = s0.draftGoal !== undefined || s0.draftTarget !== undefined || s0.draftStart !== undefined;
     vals.targetStatus = dirty ? 'You have changes that are not saved yet.' : (s0.targetSavedAt ? 'Saved.' : '');
     vals.weeksLeft = String(c.weeks); vals.paceText = c.fmt(Math.ceil(pace)); vals.sharesText = c.fmt(c.totalShares);
     vals.shareVerdict = c.goal <= 0 ? 'Set a yearly target to see how the shares add up.' : Math.abs(diff) < 0.5 ? 'The shares add up to the full yearly target of ₵' + c.fmt(c.goal) + '.' : diff > 0 ? 'The shares are ₵' + c.fmt(diff) + ' short of the target.' : 'The shares are ₵' + c.fmt(-diff) + ' over the target.';
     vals.setGoal = function (e) { self.dlPatch({ draftGoal: val(e) }); };
+    var z2 = function (v) { return (v < 10 ? '0' : '') + v; }, ymd = function (d) { return d.getFullYear() + '-' + z2(d.getMonth() + 1) + '-' + z2(d.getDate()); };
+    vals.startVal = s0.draftStart !== undefined ? s0.draftStart : ymd(this.dlStart());
+    vals.setStart = function (e) { if (!val(e)) return; self.dlPatch({ draftStart: val(e) }); };
     vals.setTarget = function (e) { if (!val(e)) return; self.dlPatch({ draftTarget: val(e) }); };
     vals.saveTarget = function () {
-      var cur = self.dlGet(), p = { targetSavedAt: Date.now(), draftGoal: undefined, draftTarget: undefined };
+      var cur = self.dlGet(), p = { targetSavedAt: Date.now(), draftGoal: undefined, draftTarget: undefined, draftStart: undefined };
+      p.targetStart = cur.draftStart !== undefined ? cur.draftStart : (cur.targetStart || ymd(new Date()));
       if (cur.draftGoal !== undefined) p.goal = cur.draftGoal;
       if (cur.draftTarget !== undefined) p.target = cur.draftTarget;
       self.dlPatch(p);
     };
-    vals.resetTarget = function () { self.dlPatch({ goal: undefined, target: undefined, draftGoal: undefined, draftTarget: undefined, targetSavedAt: undefined }); };
+    vals.resetTarget = function () { self.dlPatch({ goal: undefined, target: undefined, draftGoal: undefined, draftTarget: undefined, draftStart: undefined, targetStart: undefined, targetSavedAt: undefined }); };
     vals.resetShares = function () { self.dlPatch({ overrides: {} }); };
-    var DAY = 86400000, startD = new Date('2026-12-14T00:00:00'), endD = new Date(c.target + 'T00:00:00');
+    var DAY = 86400000, startD = this.dlStart(), endD = new Date(c.target + 'T00:00:00');
     var totalDays = isNaN(endD) ? 0 : Math.max(1, (endD - startD) / DAY);
     var elapsed = totalDays ? Math.min(1, Math.max(0, (Date.now() - startD) / DAY / totalDays)) : 0;
     var paceOf = function (r) {

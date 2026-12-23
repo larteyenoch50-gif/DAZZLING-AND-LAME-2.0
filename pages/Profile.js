@@ -1,6 +1,10 @@
 class Component extends DCLogic {
   dlGet() { try { var r = localStorage.getItem('dl-proto-state-v1'); if (r) return JSON.parse(r) || {}; } catch (e) {} return window.__dlMem || {}; }
   dlPatch(p) { var o = Object.assign({}, this.dlGet(), p); window.__dlMem = o; try { localStorage.setItem('dl-proto-state-v1', JSON.stringify(o)); } catch (e) {} this.setState({ _v: Date.now() }); }
+  dlStart() {
+    var s = this.dlGet(), d = s.targetStart ? new Date(s.targetStart + 'T00:00:00') : (s.targetSavedAt ? new Date(new Date(s.targetSavedAt).toDateString()) : new Date(new Date().toDateString()));
+    return isNaN(d) ? new Date(new Date().toDateString()) : d;
+  }
   dlSync() {
     if (this._dlSync) return; this._dlSync = true;
     var self = this, last = JSON.stringify(this.dlGet());
@@ -63,7 +67,7 @@ class Component extends DCLogic {
     var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var end = new Date(target + 'T00:00:00');
     var targetText = isNaN(end) ? '' : end.getDate() + ' ' + months[end.getMonth()] + ' ' + end.getFullYear();
-    var start = new Date('2026-12-14T00:00:00');
+    var start = this.dlStart();
     var weeks = isNaN(end) ? 0 : Math.max(0, Math.ceil((end - start) / 604800000));
     var pct = goal > 0 ? Math.min(100, saved / goal * 100) : 0;
     return { NAMES: NAMES, num: num, fmt: fmt, goal: goal, target: target, targetText: targetText, equal: equal, saved: saved,
@@ -116,7 +120,7 @@ class Component extends DCLogic {
       try { e.target.value = ''; } catch (x) {}
     };
     vals.shareText = c.fmt(me.share); vals.paidText = c.fmt(me.paid); vals.pctText = me.pct < 10 ? me.pct.toFixed(1) : String(Math.round(me.pct));
-    var DAYMS = 86400000, startD = new Date('2026-12-14T00:00:00'), endD = new Date(c.target + 'T00:00:00');
+    var DAYMS = 86400000, startD = this.dlStart(), endD = new Date(c.target + 'T00:00:00');
     var totDays = isNaN(endD) ? 0 : Math.max(1, (endD - startD) / DAYMS);
     var el0 = totDays ? Math.min(1, Math.max(0, (Date.now() - startD) / DAYMS / totDays)) : 0;
     var dueAmt = Math.max(0, Math.ceil(me.share * el0 - me.paid)), left0 = Math.max(0, me.share - me.paid);
