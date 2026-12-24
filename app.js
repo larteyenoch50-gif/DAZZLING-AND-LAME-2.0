@@ -1,7 +1,7 @@
 // Dazzling & Lame: runs the prototype's pages exactly as designed, with logins and saving on top.
-import { connect, ADMIN_EMAIL } from './data.js?v=9';
-import { render as tpl, handlers, reset } from './engine.js?v=9';
-import { createStore } from './store.js?v=9';
+import { connect, ADMIN_EMAIL } from './data.js?v=10';
+import { render as tpl, handlers, reset } from './engine.js?v=10';
+import { createStore } from './store.js?v=10';
 
 var root = document.getElementById('app'), toastEl = document.getElementById('toast');
 var DB = null, store = null;
@@ -237,6 +237,7 @@ function extras(route) {
     var a = document.createElement('a'); a.href = '#/alerts'; a.innerHTML = 'Alerts' + (un ? ' <span style="background:#FF8A6B;color:#111;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700">' + un + '</span>' : '');
     if (route === 'alerts') a.style.color = 'var(--dl-accent,#2FE3F0)';
     nav.appendChild(a);
+    var tr = document.createElement('a'); tr.href = 'https://larteyenoch50-gif.github.io/DAZZLING-AND-LAME-TREASURY/'; tr.textContent = 'Treasury'; nav.appendChild(tr);
   }
   var grp = root.querySelector('[aria-label="Colour theme"]');
   if (grp) {

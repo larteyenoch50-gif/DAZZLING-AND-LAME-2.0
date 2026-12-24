@@ -1,5 +1,5 @@
 // Turns the shared database into the "state object" the prototype pages expect, and turns their changes back into saves.
-import { DEL } from './data.js?v=9';
+import { DEL } from './data.js?v=10';
 
 var DEFAULT_PHOTO = { Priscy: 'img/8074675414654e3c3ea0d259602fd97e.jpg', Erica: 'img/c3d5f7313ce4a7a9aeca02be11585503.jpg', Mercy: 'img/3718c504ac46f65af8709d66a6a5a1c8.jpg', Joe: 'img/38d4324007e8b6cca1ce687fb65f77b6.jpg', Esther: 'img/6e37315686b3261f12f43ae922fac3af.jpg', Sami: 'img/8daaed51e8f07de58cc0afc6aa73fc95.jpg', 'Naa Shika': 'img/78e9b7449fb18ed4f5e5b58ac5f05956.jpg', Franka: 'img/0ef92f82f016d04cb2c2ce586181754c.jpg', Enoch: 'img/ee6b2a512d03416388bde16cc7f87807.jpg' };
 export var CFG_KEYS = ['goal', 'target', 'overrides', 'evName', 'evDate', 'evPlace', 'evBudget', 'evPlan', 'evBring', 'finBudgets', 'targetSavedAt', 'targetStart', 'mtgDay', 'mtgClock', 'mtgVenue', 'mtgAgenda'];
