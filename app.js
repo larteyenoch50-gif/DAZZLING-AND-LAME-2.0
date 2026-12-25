@@ -137,7 +137,7 @@ async function boot() {
 // ---------- screens before sign-in ----------
 function loginView() {
   var up = authMode === 'up', rs = authMode === 'reset';
-  return '<div class="dl-login"><a href="#/" style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="" style="height:52px"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em">Dazzling &amp; Lame</span></a>' +
+  return '<div class="dl-login"><a href="#/" style="display:flex;align-items:center;gap:12px"><span role="img" aria-label="Dazzling and Lame logo" style="display:block;flex:none;width:124px;height:88px;background:currentColor;-webkit-mask:url(logo-mask.svg) center/contain no-repeat;mask:url(logo-mask.svg) center/contain no-repeat"></span></a>' +
     '<h1 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:48px;line-height:1">' + (up ? 'Create my account' : rs ? 'Reset password' : 'Sign in') + '</h1>' +
     '<p style="color:#b9b2a6">' + (up ? 'Use the same email the admin added for you.' : rs ? 'We will email you a link to choose a new password.' : 'Members only. Sign in with your email and password.') + '</p>' +
     '<label>Email<input id="lgEmail" type="email" autocomplete="email" value="' + esc(form.email) + '" data-form="email"></label>' +

@@ -9,8 +9,7 @@
 <!-- header -->
 <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:18px max(24px,5vw);background:{{bg}};border-bottom:1px solid {{line}}">
   <a href="#top" style="display:flex;align-items:center;gap:12px" aria-label="Dazzling and Lame home">
-    <img src="logo.png" alt="Dazzling and Lame logo" style="height:52px;width:auto;display:block">
-    <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:{{hi}};line-height:1">Dazzling &amp; Lame</span>
+    <span role="img" aria-label="Dazzling and Lame logo" style="display:block;flex:none;width:124px;height:88px;color:{{hi}};background:currentColor;-webkit-mask:url(logo-mask.svg) center/contain no-repeat;mask:url(logo-mask.svg) center/contain no-repeat"></span>
   </a>
   <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-size:16px;font-weight:500">
     <a href="#top" style="color:{{accent}}">Home</a>
@@ -233,7 +232,7 @@
 <footer style="background:{{bg}};border-top:1px solid {{line}};padding:56px max(24px,5vw) 40px">
   <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;align-items:flex-start">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:340px">
-      <img src="logo.png" alt="Dazzling and Lame logo" style="height:56px;width:auto;display:block;align-self:flex-start">
+      <span role="img" aria-label="Dazzling and Lame logo" style="display:block;flex:none;width:154px;height:110px;color:{{hi}};background:currentColor;-webkit-mask:url(logo-mask.svg) center/contain no-repeat;mask:url(logo-mask.svg) center/contain no-repeat"></span>
       <p style="color:{{fg3}}">Made with love, one payment at a time.</p>
     </div>
     <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:500">
