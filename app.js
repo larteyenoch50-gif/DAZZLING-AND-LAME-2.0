@@ -185,7 +185,7 @@ function alertsHtml(vals) {
     return '<div style="background:' + vals.card + ';border:1px solid ' + vals.line + ';border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:6px">' + who +
       '<div style="color:' + vals.fg3 + ';font-size:13px;text-transform:uppercase;letter-spacing:.08em">' + (n.kind === 'receipt' ? 'Payment received' : n.kind === 'behind' ? 'Reminder' : 'Message') + ' &middot; ' + esc(d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + (n.read || isAdmin() ? '' : ' &middot; NEW') + '</div>' +
       '<div style="white-space:pre-wrap">' + esc(n.text) + '</div>' +
-      (isAdmin() ? '<div style="display:flex;gap:14px;margin-top:4px"><button type="button" class="dl-link" data-act="sendnote" data-id="' + esc(n.id) + '" style="color:inherit">Send by email</button><button type="button" class="dl-link" data-act="delnote" data-id="' + esc(n.id) + '" style="color:inherit">Delete</button></div>' : '') + '</div>';
+      (isAdmin() ? '<div style="display:flex;gap:14px;margin-top:4px">' + (n.kind === 'receipt' ? '<button type="button" class="dl-link" data-act="sendnote" data-id="' + esc(n.id) + '" style="color:inherit">Send by email</button>' : '') + '<button type="button" class="dl-link" data-act="delnote" data-id="' + esc(n.id) + '" style="color:inherit">Delete</button></div>' : '') + '</div>';
   };
   var body = '<section style="padding:56px max(24px,5vw) 72px"><div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px"><h1 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(48px,7vw,88px);line-height:.95">Alerts</h1>' +
     '<p style="color:' + vals.fg2 + '">' + (isAdmin() ? 'Everything the site has sent to members: payment receipts and reminders.' : 'Payment receipts and reminders from the group.') + '</p>' +
@@ -326,7 +326,7 @@ async function act(name, el) {
   if (name === 'signout') { store && store.flush(); await DB.signOut(); return; }
   if (name === 'recheck') { try { allow = await DB.get('allow/' + emailKey(user.email)); } catch (e) { allow = null; } if (allow) startSubs(); return render(); }
   if (name === 'savepay') { var tp = String(document.getElementById('mTplPay').value || '').trim(); try { await DB.set('roles/mail', { tplPay: tp }, true); toast(tp ? 'Payment emails are ON.' : 'Payment emails turned off.'); } catch (e) { fail(e); } return; }
-  if (name === 'sendnote') { var nt = notes.filter(function (x) { return x.id === el.dataset.id; })[0]; if (nt) { if (!mailCfg || !mailCfg.tplPay) toast('Turn on payment emails first (box above).'); else mailReceipt(nt.mid, nt.text); } return; }
+  if (name === 'sendnote') { var nt = notes.filter(function (x) { return x.id === el.dataset.id; })[0]; if (nt && nt.kind === 'receipt') { if (!mailCfg || !mailCfg.tplPay) toast('Turn on payment emails first (box above).'); else mailReceipt(nt.mid, nt.text); } return; }
   if (name === 'delnote') { if (window.confirm('Delete this alert?')) { try { await DB.del('notes/' + el.dataset.id); toast('Alert deleted.'); } catch (e) { fail(e); } } return; }
   if (name === 'seed') { try { await seedOriginals(); adminMsg = 'Added the original names. Now add each person\'s login email.'; } catch (e) { fail(e); } return render(); }
   if (name === 'addmember') {
