@@ -5,7 +5,7 @@ import { createStore } from './store.js?v=10';
 
 var root = document.getElementById('app'), toastEl = document.getElementById('toast');
 var DB = null, store = null;
-var user = null, allow, ready = false, cfgRaw = {}, notes = [], contacts = [];
+var mailCfg = null, user = null, allow, ready = false, cfgRaw = {}, notes = [], contacts = [];
 var authMode = 'in', authMsg = '', form = { email: '', pass: '' }, adminMsg = '';
 var pendingRender = false, lastVals = {}, subs = [], pages = {}, insts = {}, rafId = 0, autoDone = false;
 var ORIGINALS = ['Priscy', 'Erica', 'Mercy', 'Mavis', 'Joe', 'Esther', 'Sami', 'Naa Shika', 'Franka', 'Enoch'];
@@ -55,6 +55,15 @@ function contactOf(mid) { return contacts.filter(function (c) { return c.id === 
 async function sendNote(mid, kind, text) {
   await DB.add('notes', { mid: mid, kind: kind, text: text, at: Date.now(), read: false });
   if (cfgRaw.smsOn) { var ph = contactOf(mid).phone; if (ph) await DB.add('outbox', { mid: mid, to: ph, text: text, status: 'pending', at: Date.now() }); }
+}
+async function mailReceipt(mid, text) {
+  var c = mailCfg;
+  if (!c || !c.svc || !c.key || !c.tplPay) return;
+  var to = contactOf(mid).email; if (!to) { toast('No login email for ' + (store.nameById(mid) || 'that member') + ', so no email receipt was sent.'); return; }
+  try {
+    var r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: c.svc, template_id: c.tplPay, user_id: c.key, template_params: { to_email: to, to_name: store.nameById(mid) || '', message: text, site_link: location.origin + location.pathname } }) });
+    toast(r.ok ? 'Receipt emailed to ' + (store.nameById(mid) || to) + '.' : 'Receipt saved, but the email could not be sent.');
+  } catch (e) { toast('Receipt saved, but the email could not be sent.'); }
 }
 async function setLogin(mid, email, phone) {
   email = emailKey(email);
@@ -110,6 +119,7 @@ function startSubs() {
   if (isAdmin()) {
     subs.push(DB.sub('notes', function (r) { notes = r; schedule(); }, bad));
     subs.push(DB.sub('contacts', function (r) { contacts = r; schedule(); }, bad));
+    subs.push(DB.subDoc('roles/mail', function (d) { mailCfg = d; schedule(); }, function () {}));
   } else if (myId()) subs.push(DB.subWhere('notes', 'mid', myId(), function (r) { notes = r; schedule(); }, bad));
 }
 
@@ -118,7 +128,7 @@ async function boot() {
   try { DB = await connect(); } catch (e) { root.innerHTML = '<div class="dl-login"><h2>Could not start</h2><p>Check your internet and refresh.</p></div>'; return; }
   store = createStore(DB, {
     changed: schedule, toast: toast, isAdmin: isAdmin, myName: myName, myId: myId,
-    receipt: function (mid, text) { if (mid) sendNote(mid, 'receipt', text).catch(fail); },
+    receipt: function (mid, text) { if (mid) { sendNote(mid, 'receipt', text).catch(fail); mailReceipt(mid, text); } },
     memberRemoved: function (id) { var c = contactOf(id); if (c.email) DB.del('allow/' + c.email).catch(function () {}); DB.del('contacts/' + id).catch(function () {}); }
   });
   try { await loadPages(); } catch (e) { console.error(e); root.innerHTML = '<div class="dl-login"><h2>Could not load the pages</h2><p>Refresh and try again.</p></div>'; return; }
@@ -177,8 +187,15 @@ function alertsHtml(vals) {
   };
   var body = '<section style="padding:56px max(24px,5vw) 72px"><div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px"><h1 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(48px,7vw,88px);line-height:.95">Alerts</h1>' +
     '<p style="color:' + vals.fg2 + '">' + (isAdmin() ? 'Everything the site has sent to members: payment receipts and reminders.' : 'Payment receipts and reminders from the group.') + '</p>' +
+    (isAdmin() ? mailBox(vals) : '') +
     (list.length ? list.map(card).join('') : '<p style="color:' + vals.fg3 + '">No alerts yet.</p>') + '</div></section></div>';
   return head + body;
+}
+function mailBox(vals) {
+  var c = mailCfg || {}, base = c.svc && c.key;
+  var st = !base ? 'First save the email settings on the Treasury site (Roles page).' : c.tplPay ? 'Payment emails are ON. Every payment you record is also emailed to that member.' : 'Paste your payment Template ID to turn on payment emails.';
+  return '<div style="background:' + vals.card + ';border:1px solid ' + vals.line + ';border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px"><div style="font-weight:700">Payment emails</div><div style="opacity:.8;font-size:15px">' + esc(st) + '</div>' +
+    (base ? '<div class="dl-row"><input id="mTplPay" data-keep placeholder="Payment Template ID" aria-label="Payment Template ID" value="' + esc(c.tplPay || '') + '"><button type="button" class="dl-btn" data-act="savepay" style="min-height:46px;padding:0 26px;background:' + vals.accent + ';color:' + vals.onAccent + '">Save</button></div>' : '') + '</div>';
 }
 function markRead() {
   if (isAdmin()) return;
@@ -306,6 +323,7 @@ async function act(name, el) {
   if (name === 'mode') { authMode = v; authMsg = ''; return render(); }
   if (name === 'signout') { store && store.flush(); await DB.signOut(); return; }
   if (name === 'recheck') { try { allow = await DB.get('allow/' + emailKey(user.email)); } catch (e) { allow = null; } if (allow) startSubs(); return render(); }
+  if (name === 'savepay') { var tp = String(document.getElementById('mTplPay').value || '').trim(); try { await DB.set('roles/mail', { tplPay: tp }, true); toast(tp ? 'Payment emails are ON.' : 'Payment emails turned off.'); } catch (e) { fail(e); } return; }
   if (name === 'seed') { try { await seedOriginals(); adminMsg = 'Added the original names. Now add each person\'s login email.'; } catch (e) { fail(e); } return render(); }
   if (name === 'addmember') {
     var nm = String(document.getElementById('amName').value || '').trim().replace(/\s+/g, ' ');
