@@ -5,7 +5,7 @@ import { createStore } from './store.js?v=10';
 
 var root = document.getElementById('app'), toastEl = document.getElementById('toast');
 var DB = null, store = null;
-var editPay = false, mailCfg = null, user = null, allow, ready = false, cfgRaw = {}, notes = [], contacts = [];
+var alDate = '', editPay = false, mailCfg = null, user = null, allow, ready = false, cfgRaw = {}, notes = [], contacts = [];
 var authMode = 'in', authMsg = '', form = { email: '', pass: '' }, adminMsg = '';
 var pendingRender = false, lastVals = {}, subs = [], pages = {}, insts = {}, rafId = 0, autoDone = false;
 var ORIGINALS = ['Priscy', 'Erica', 'Mercy', 'Mavis', 'Joe', 'Esther', 'Sami', 'Naa Shika', 'Franka', 'Enoch'];
@@ -178,7 +178,9 @@ async function doAuth() {
 // ---------- alerts page ----------
 function alertsHtml(vals) {
   var h = pages.Members, head = h.slice(0, h.indexOf('</header>') + 9);
-  var list = notes.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  var dayOf = function (t) { var d = new Date(t || 0), z = function (v) { return (v < 10 ? '0' : '') + v; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+  var all = notes.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  var list = alDate ? all.filter(function (n) { return dayOf(n.at) === alDate; }) : all;
   var card = function (n) {
     var who = isAdmin() ? '<b style="color:' + vals.accent + '">' + esc(store.nameById(n.mid) || 'Member') + '</b> &middot; ' : '';
     var d = new Date(n.at || 0);
@@ -190,7 +192,8 @@ function alertsHtml(vals) {
   var body = '<section style="padding:56px max(24px,5vw) 72px"><div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:8px"><h1 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(48px,7vw,88px);line-height:.95">Alerts</h1>' +
     '<p style="color:' + vals.fg2 + '">' + (isAdmin() ? 'Everything the site has sent to members: payment receipts and reminders.' : 'Payment receipts and reminders from the group.') + '</p>' +
     (isAdmin() ? mailBox(vals) : '') +
-    (list.length ? list.map(card).join('') : '<p style="color:' + vals.fg3 + '">No alerts yet.</p>') + '</div></section></div>';
+    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px"><label for="alDate">Show alerts from</label><input id="alDate" data-keep type="date" value="' + esc(alDate) + '" style="min-height:34px">' + (alDate ? '<button type="button" class="dl-link" data-act="cleardate" style="color:inherit;font-size:13px">Show all</button>' : '') + '<span style="opacity:.6;margin-left:auto">' + list.length + ' of ' + all.length + '</span></div>' +
+    (list.length ? list.map(function (n, i) { var dd = dayOf(n.at), head = (!i || dayOf(list[i - 1].at) !== dd) ? '<div style="margin-top:10px;font-weight:700;font-size:14px;opacity:.85">' + esc(new Date(dd + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '</div>' : ''; return head + card(n); }).join('') : '<p style="color:' + vals.fg3 + '">' + (alDate ? 'No alerts on that day.' : 'No alerts yet.') + '</p>') + '</div></section></div>';
   return head + body;
 }
 function mailBox(vals) {
@@ -326,6 +329,7 @@ async function act(name, el) {
   if (name === 'mode') { authMode = v; authMsg = ''; return render(); }
   if (name === 'signout') { store && store.flush(); await DB.signOut(); return; }
   if (name === 'recheck') { try { allow = await DB.get('allow/' + emailKey(user.email)); } catch (e) { allow = null; } if (allow) startSubs(); return render(); }
+  if (name === 'cleardate') { alDate = ''; return render(); }
   if (name === 'editpay') { editPay = true; return render(); }
   if (name === 'savepay') { var tp = String(document.getElementById('mTplPay').value || '').trim(); try { await DB.set('roles/mail', { tplPay: tp }, true); editPay = false; toast(tp ? 'Payment emails are ON.' : 'Payment emails turned off.'); render(); } catch (e) { fail(e); } return; }
   if (name === 'sendnote') { var nt = notes.filter(function (x) { return x.id === el.dataset.id; })[0]; if (nt && nt.kind === 'receipt') { if (!mailCfg || !mailCfg.tplPay) toast('Turn on payment emails first (box above).'); else mailReceipt(nt.mid, nt.text); } return; }
@@ -366,6 +370,7 @@ document.addEventListener('input', function (e) {
   if (t && handlers[+t.getAttribute('data-h-input')]) handlers[+t.getAttribute('data-h-input')](e);
 });
 document.addEventListener('change', function (e) {
+  if (e.target && e.target.id === 'alDate') { alDate = e.target.value || ''; e.target.blur(); render(); return; }
   var t = e.target.closest ? e.target.closest('[data-h-change]') : null;
   if (t && handlers[+t.getAttribute('data-h-change')]) handlers[+t.getAttribute('data-h-change')](e);
 });
