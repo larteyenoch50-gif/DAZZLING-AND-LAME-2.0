@@ -5,7 +5,7 @@ import { createStore } from './store.js?v=10';
 
 var root = document.getElementById('app'), toastEl = document.getElementById('toast');
 var DB = null, store = null;
-var mailCfg = null, user = null, allow, ready = false, cfgRaw = {}, notes = [], contacts = [];
+var editPay = false, mailCfg = null, user = null, allow, ready = false, cfgRaw = {}, notes = [], contacts = [];
 var authMode = 'in', authMsg = '', form = { email: '', pass: '' }, adminMsg = '';
 var pendingRender = false, lastVals = {}, subs = [], pages = {}, insts = {}, rafId = 0, autoDone = false;
 var ORIGINALS = ['Priscy', 'Erica', 'Mercy', 'Mavis', 'Joe', 'Esther', 'Sami', 'Naa Shika', 'Franka', 'Enoch'];
@@ -180,14 +180,14 @@ function alertsHtml(vals) {
   var h = pages.Members, head = h.slice(0, h.indexOf('</header>') + 9);
   var list = notes.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
   var card = function (n) {
-    var who = isAdmin() ? '<div style="color:' + vals.accent + ';font-weight:600">' + esc(store.nameById(n.mid) || 'Member') + '</div>' : '';
+    var who = isAdmin() ? '<b style="color:' + vals.accent + '">' + esc(store.nameById(n.mid) || 'Member') + '</b> &middot; ' : '';
     var d = new Date(n.at || 0);
-    return '<div style="background:' + vals.card + ';border:1px solid ' + vals.line + ';border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:6px">' + who +
-      '<div style="color:' + vals.fg3 + ';font-size:13px;text-transform:uppercase;letter-spacing:.08em">' + (n.kind === 'receipt' ? 'Payment received' : n.kind === 'behind' ? 'Reminder' : 'Message') + ' &middot; ' + esc(d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + (n.read || isAdmin() ? '' : ' &middot; NEW') + '</div>' +
-      '<div style="white-space:pre-wrap">' + esc(n.text) + '</div>' +
-      (isAdmin() ? '<div style="display:flex;gap:14px;margin-top:4px">' + (n.kind === 'receipt' ? '<button type="button" class="dl-link" data-act="sendnote" data-id="' + esc(n.id) + '" style="color:inherit">Send by email</button>' : '') + '<button type="button" class="dl-link" data-act="delnote" data-id="' + esc(n.id) + '" style="color:inherit">Delete</button></div>' : '') + '</div>';
+    var acts = isAdmin() ? '<span style="margin-left:auto;display:flex;gap:12px;font-size:13px">' + (n.kind === 'receipt' ? '<button type="button" class="dl-link" data-act="sendnote" data-id="' + esc(n.id) + '" style="color:inherit;font-size:13px">Email</button>' : '') + '<button type="button" class="dl-link" data-act="delnote" data-id="' + esc(n.id) + '" style="color:inherit;font-size:13px">Delete</button></span>' : '';
+    return '<div style="background:' + vals.card + ';border:1px solid ' + vals.line + ';border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px">' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:' + vals.fg3 + ';font-size:12px;letter-spacing:.04em">' + who + (n.kind === 'receipt' ? 'Payment received' : n.kind === 'behind' ? 'Reminder' : 'Message') + ' &middot; ' + esc(d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + (n.read || isAdmin() ? '' : ' &middot; NEW') + acts + '</div>' +
+      '<div style="white-space:pre-wrap;font-size:14px;line-height:1.35">' + esc(n.text) + '</div></div>';
   };
-  var body = '<section style="padding:56px max(24px,5vw) 72px"><div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px"><h1 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(48px,7vw,88px);line-height:.95">Alerts</h1>' +
+  var body = '<section style="padding:56px max(24px,5vw) 72px"><div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:8px"><h1 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(48px,7vw,88px);line-height:.95">Alerts</h1>' +
     '<p style="color:' + vals.fg2 + '">' + (isAdmin() ? 'Everything the site has sent to members: payment receipts and reminders.' : 'Payment receipts and reminders from the group.') + '</p>' +
     (isAdmin() ? mailBox(vals) : '') +
     (list.length ? list.map(card).join('') : '<p style="color:' + vals.fg3 + '">No alerts yet.</p>') + '</div></section></div>';
@@ -195,9 +195,10 @@ function alertsHtml(vals) {
 }
 function mailBox(vals) {
   var c = mailCfg || {}, base = c.svc && c.key;
-  var st = !base ? 'First save the email settings on the Treasury site (Roles page).' : c.tplPay ? 'Payment emails are ON. Every payment you record is also emailed to that member.' : 'Paste your payment Template ID to turn on payment emails.';
-  return '<div style="background:' + vals.card + ';border:1px solid ' + vals.line + ';border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px"><div style="font-weight:700">Payment emails</div><div style="opacity:.8;font-size:15px">' + esc(st) + '</div>' +
-    (base ? '<div class="dl-row"><input id="mTplPay" data-keep placeholder="Payment Template ID" aria-label="Payment Template ID" value="' + esc(c.tplPay || '') + '"><button type="button" class="dl-btn" data-act="savepay" style="min-height:46px;padding:0 26px;background:' + vals.accent + ';color:' + vals.onAccent + '">Save</button></div>' : '') + '</div>';
+  var box = function (inner) { return '<div style="background:' + vals.card + ';border:1px solid ' + vals.line + ';border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px">' + inner + '</div>'; };
+  if (!base) return box('<span style="opacity:.8">Payment emails: first save the email settings on the Treasury site (Roles page).</span>');
+  if (c.tplPay && !editPay) return box('<b>Payment emails are ON</b><button type="button" class="dl-link" data-act="editpay" style="color:inherit;font-size:13px;margin-left:auto">Change</button>');
+  return box('<b>Payment emails</b><input id="mTplPay" data-keep placeholder="Payment Template ID" aria-label="Payment Template ID" value="' + esc(c.tplPay || '') + '" style="flex:1;min-width:150px;min-height:34px"><button type="button" class="dl-btn" data-act="savepay" style="min-height:34px;padding:0 18px;background:' + vals.accent + ';color:' + vals.onAccent + '">Save</button>');
 }
 function markRead() {
   if (isAdmin()) return;
@@ -325,7 +326,8 @@ async function act(name, el) {
   if (name === 'mode') { authMode = v; authMsg = ''; return render(); }
   if (name === 'signout') { store && store.flush(); await DB.signOut(); return; }
   if (name === 'recheck') { try { allow = await DB.get('allow/' + emailKey(user.email)); } catch (e) { allow = null; } if (allow) startSubs(); return render(); }
-  if (name === 'savepay') { var tp = String(document.getElementById('mTplPay').value || '').trim(); try { await DB.set('roles/mail', { tplPay: tp }, true); toast(tp ? 'Payment emails are ON.' : 'Payment emails turned off.'); } catch (e) { fail(e); } return; }
+  if (name === 'editpay') { editPay = true; return render(); }
+  if (name === 'savepay') { var tp = String(document.getElementById('mTplPay').value || '').trim(); try { await DB.set('roles/mail', { tplPay: tp }, true); editPay = false; toast(tp ? 'Payment emails are ON.' : 'Payment emails turned off.'); render(); } catch (e) { fail(e); } return; }
   if (name === 'sendnote') { var nt = notes.filter(function (x) { return x.id === el.dataset.id; })[0]; if (nt && nt.kind === 'receipt') { if (!mailCfg || !mailCfg.tplPay) toast('Turn on payment emails first (box above).'); else mailReceipt(nt.mid, nt.text); } return; }
   if (name === 'delnote') { if (window.confirm('Delete this alert?')) { try { await DB.del('notes/' + el.dataset.id); toast('Alert deleted.'); } catch (e) { fail(e); } } return; }
   if (name === 'seed') { try { await seedOriginals(); adminMsg = 'Added the original names. Now add each person\'s login email.'; } catch (e) { fail(e); } return render(); }
