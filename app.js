@@ -60,8 +60,9 @@ async function mailReceipt(mid, text) {
   var c = mailCfg;
   if (!c || !c.svc || !c.key || !c.tplPay) return;
   var to = contactOf(mid).email; if (!to) { toast('No login email for ' + (store.nameById(mid) || 'that member') + ', so no email receipt was sent.'); return; }
+  var g1 = function (re) { var m = String(text).match(re); return m ? m[1] : ''; };
   try {
-    var r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: c.svc, template_id: c.tplPay, user_id: c.key, template_params: { to_email: to, to_name: store.nameById(mid) || '', message: text, site_link: location.origin + location.pathname } }) });
+    var r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: c.svc, template_id: c.tplPay, user_id: c.key, template_params: { to_email: to, to_name: store.nameById(mid) || '', message: text, amount: g1(/Amount: (\S+)/), paid: g1(/Paid so far: (\S+)/), target: g1(/of your (\S+) target/), left: g1(/Left to reach your target: (\S+)/) || '\u20b50', tid: g1(/Transaction ID: ([^\n]+)/), site_link: location.origin + location.pathname } }) });
     toast(r.ok ? 'Receipt emailed to ' + (store.nameById(mid) || to) + '.' : 'Receipt saved, but the email could not be sent.');
   } catch (e) { toast('Receipt saved, but the email could not be sent.'); }
 }
